@@ -46,7 +46,7 @@ export default function Contact({ h1Cls }) {
             >
               {href ? (
                 <a
-                  className="cword"
+                  className="emphasis"
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener" } : {})}
                   onFocus={g.focus(id).onFocus}
@@ -54,7 +54,7 @@ export default function Contact({ h1Cls }) {
                   {label} <span aria-hidden="true">↗</span>
                 </a>
               ) : (
-                <span className="cword" style={{ textDecoration: "none" }}>
+                <span className="emphasis" style={{ textDecoration: "none" }}>
                   {label}
                 </span>
               )}

@@ -120,7 +120,7 @@ export default function About({ h1Cls }) {
             found myself spending more time dealing with synchronisation,
             backups, reliability, maintenance, and security.
           </p>
-          <p className="quote">
+          <p className="emphasis">
             Creating software turned out to be only a small part of maintaining
             it.
           </p>
