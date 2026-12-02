@@ -1,4 +1,4 @@
-# Sangin Yoon — Portfolio
+# Portfolio
 
 React + Vite single-page portfolio.
 
@@ -34,8 +34,3 @@ Edit `src/data/notes.jsx`:
 
 ![Home Page](public/screenshots/home-desktop.png)
 
-## Customization
-
-- Theme colors: `src/constants.js` → `THEMES`
-- Typography: `src/css/base.css`
-- Navigation: `src/constants.js` → `SECTIONS`
