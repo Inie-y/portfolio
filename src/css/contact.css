@@ -1,0 +1,85 @@
+/* ===== contact, phone first: smaller words, the moon beside them ===== */
+.ct {
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 16px;
+}
+
+.dmoon {
+  display: block;
+  width: 104px;
+  height: 260px;
+  margin-top: 8px;
+  -webkit-mask-size: 104px 260px;
+  mask-size: 104px 260px;
+}
+
+.cword {
+  font-size: 26px;
+  min-height: 40px;
+}
+
+.ct .list li {
+  padding: 14px 0 !important;
+}
+
+@media (min-width: 821px) {
+  .ct {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: clamp(40px, 7vw, 120px);
+  }
+
+  .dmoon {
+    width: 300px;
+    height: 750px;
+    margin-top: -56px;
+    -webkit-mask-size: 300px 750px;
+    mask-size: 300px 750px;
+  }
+
+  .cword {
+    font-size: clamp(30px, 3.4vw, 48px);
+    min-height: 44px;
+  }
+
+  .ct .list li {
+    padding: 22px 0 !important;
+  }
+}
+
+/* ===== contact: camels fill the whole page, like Namsan on home ===== */
+.cbg {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cdots {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  -webkit-mask: url(/images/contact/bg_camels_base.png) 61% 100% / cover
+    no-repeat;
+  mask: url(/images/contact/bg_camels_base.png) 61% 100% / cover no-repeat;
+  opacity: 0.7;
+}
+
+@media (min-width: 721px) {
+  .cdots {
+    -webkit-mask-position: 50% 100%;
+    mask-position: 50% 100%;
+  }
+}
+
+/* contact as one scene: camels sized by width (no blow-up), the moon stands on the same horizon and lays its staircase on the same water */
+.cbg {
+  container-type: size;
+}
+
+.cbg .cdots {
+  -webkit-mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto
+    no-repeat !important;
+  mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto no-repeat !important;
+  opacity: 1 !important;
+}

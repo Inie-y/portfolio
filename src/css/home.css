@@ -1,0 +1,176 @@
+/* ===== v6: Namsan dots + minimal motion ===== */
+*,
+*::before,
+*::after {
+  transition: none !important;
+  animation: none !important;
+}
+.k,
+.k.is-dim,
+.k.is-focus,
+.k.is-go {
+  color: var(--fg);
+  filter: none;
+  opacity: 1;
+  transform: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+}
+.k:hover {
+  text-decoration-color: currentColor;
+}
+.list .fx.is-dim,
+.fx {
+  filter: none;
+  opacity: 1;
+}
+.stage.is-leaving,
+.root.is-fly .fade {
+  opacity: 1 !important;
+  filter: none !important;
+}
+.jjk {
+  filter: none;
+}
+.pf .pf-b,
+.pf.show-b .pf-a {
+  filter: none;
+}
+.tz-word,
+.tz-def {
+  filter: none;
+  opacity: 1;
+}
+.dmoon,
+.dmoon.on,
+.dshore,
+.dshore.on {
+  opacity: 0.85;
+}
+.hbg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  margin: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hdots {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  -webkit-mask: url(/images/home/bg_namsan_base.png) 68% 100% / cover no-repeat;
+  mask: url(/images/home/bg_namsan_base.png) 68% 100% / cover no-repeat;
+  opacity: 0.7;
+}
+.hcap {
+  position: absolute;
+  right: clamp(20px, 5vw, 64px);
+  bottom: 16px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--fg);
+  background: var(--bg);
+  padding: 2px 8px;
+}
+.hpanel {
+  width: auto;
+  max-width: 100%;
+  background: var(--bg);
+  padding: clamp(28px, 3.4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+header[data-top] .navbtn {
+  background: var(--bg);
+  padding: 0 10px;
+}
+.ct {
+  position: relative;
+  z-index: 1;
+}
+.dotbg {
+  position: relative;
+  padding: 0 14px 14px 0;
+}
+.dotbg::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(var(--fg) 1.1px, transparent 1.5px);
+  background-size: 6px 6px;
+  opacity: 0.55;
+}
+.dotbg img {
+  position: relative;
+}
+.flinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.flinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 13px;
+}
+.flinks a:hover,
+.flinks a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.flinks a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+/* one-time blur → focus when a page opens: headings only, no hover */
+@keyframes v6in {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+  }
+  to {
+    filter: none;
+    opacity: 1;
+  }
+}
+.hpanel .k,
+main h1 {
+  animation: v6in 0.35s ease-out both !important;
+}
+.hpanel div:nth-child(2) .k {
+  animation-delay: 0.04s !important;
+}
+.hpanel div:nth-child(3) .k {
+  animation-delay: 0.08s !important;
+}
+.hpanel div:nth-child(4) .k {
+  animation-delay: 0.12s !important;
+}
+.hpanel div:nth-child(5) .k {
+  animation-delay: 0.16s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hpanel .k,
+  main h1 {
+    animation: none !important;
+  }
+}
+.dmoon {
+  width: 300px;
+  height: 750px;
+  margin-top: -56px;
+  -webkit-mask-size: 300px 750px;
+  mask-size: 300px 750px;
+}

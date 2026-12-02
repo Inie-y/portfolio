@@ -1,0 +1,224 @@
+/* ===== mobile-first layout: base = phone, then wider screens ===== */
+.k {
+  white-space: normal;
+}
+.gallery .wide {
+  grid-column: 1 / -1;
+}
+.slit {
+  display: none;
+}
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  width: 100%;
+  align-items: center;
+}
+header[data-top] .topnav .navbtn {
+  padding: 0 4px;
+}
+.kv dt:not(:first-child) {
+  margin-top: 12px;
+}
+#story > div:first-child {
+  max-width: 280px;
+}
+.kv {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 20px;
+}
+.kv dd {
+  margin: 0 0 10px;
+}
+.ct {
+  padding-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.dmoon {
+  display: none;
+}
+.shorewrap {
+  margin-top: 24px;
+  height: 300px;
+}
+.dshore {
+  -webkit-mask-size: auto 300px;
+  mask-size: auto 300px;
+  -webkit-mask-position: 40% 100%;
+  mask-position: 40% 100%;
+}
+.herosec {
+  align-items: flex-end;
+}
+@media (min-width: 721px) {
+  .k {
+    white-space: nowrap;
+  }
+  .cv {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 16px 40px;
+  }
+  .ix {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .rmeta {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .gallery {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .gallery .wide {
+    grid-column: auto;
+  }
+  .slit {
+    display: block;
+  }
+  .topnav {
+    gap: 4px 20px;
+    width: auto;
+  }
+  header[data-top] .topnav .navbtn {
+    padding: 0 10px;
+  }
+  .kv dt:not(:first-child) {
+    margin-top: 0;
+  }
+  .kv {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 10px 20px;
+  }
+  .kv dd {
+    margin: 0;
+  }
+  .herosec {
+    align-items: center;
+  }
+  .hpanel {
+    width: fit-content;
+  }
+}
+@media (min-width: 761px) {
+  .act,
+  #story {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  #story > div:first-child {
+    max-width: none;
+  }
+}
+@media (min-width: 821px) {
+  .ct {
+    padding-top: 72px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: clamp(40px, 7vw, 120px);
+  }
+  .dmoon {
+    display: block;
+  }
+  .shorewrap {
+    margin-top: -380px;
+    height: 520px;
+  }
+  .dshore {
+    -webkit-mask-size: 1440px 520px;
+    mask-size: 1440px 520px;
+    -webkit-mask-position: center bottom;
+    mask-position: center bottom;
+  }
+}
+
+/* ===== v6 phone tuning ===== */
+.lg {
+  display: none;
+}
+.topnav {
+  gap: 0 8px;
+}
+header[data-top] .topnav .navbtn {
+  padding: 0 2px;
+  font-size: 13px;
+}
+.kr {
+  white-space: nowrap;
+}
+.hdots {
+  -webkit-mask-position: 76% 100%;
+  mask-position: 76% 100%;
+}
+.hpanel {
+  padding: 20px 22px;
+  gap: 14px;
+}
+.hpanel .k {
+  font-size: 28px !important;
+  letter-spacing: -0.03em;
+}
+.hpanel nav {
+  gap: 6px !important;
+}
+.hpanel .meta {
+  font-size: 12px;
+}
+.htag {
+  font-size: 15px;
+}
+.prose {
+  font-size: 16px;
+  line-height: 1.7;
+}
+@media (min-width: 721px) {
+  .lg {
+    display: inline;
+  }
+  .topnav {
+    gap: 4px 20px;
+  }
+  header[data-top] .topnav .navbtn {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .hdots {
+    -webkit-mask-position: 68% 100%;
+    mask-position: 68% 100%;
+  }
+  .hpanel {
+    padding: clamp(28px, 3.4vw, 48px);
+    gap: 26px;
+  }
+  .hpanel .k {
+    font-size: clamp(32px, 3.6vw, 52px) !important;
+    letter-spacing: -0.035em;
+  }
+  .hpanel nav {
+    gap: 10px !important;
+  }
+  .hpanel .meta {
+    font-size: 13px;
+  }
+  .htag {
+    font-size: 17px;
+  }
+  .prose {
+    font-size: 18px;
+    line-height: 1.75;
+  }
+}
+/* home: no box behind the text, the sky is already clear */
+.hpanel,
+.hpanel {
+  background: none;
+  padding: 0;
+}
+@media (min-width: 721px) {
+  .hpanel,
+  .hpanel {
+    padding: 0;
+  }
+}
