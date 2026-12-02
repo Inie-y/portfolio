@@ -764,24 +764,6 @@ a.cword:focus-visible {
   align-items: start;
 }
 
-@media (max-width: 720px) {
-  .hpanel .k,
-  .hpanel .meta,
-  .hpanel .htag {
-    text-shadow:
-      0 0 2px var(--bg),
-      0 0 5px var(--bg),
-      0 0 9px var(--bg);
-  }
-
-  .cbg .cdots {
-    -webkit-mask-size: auto 400px !important;
-    mask-size: auto 400px !important;
-    -webkit-mask-position: 28% 100% !important;
-    mask-position: 28% 100% !important;
-  }
-}
-
 @media (min-width: 721px) {
   page-heading {
     font-size: clamp(40px, 3.9vw, 56px);
