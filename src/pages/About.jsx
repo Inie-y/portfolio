@@ -4,11 +4,11 @@ const TIMELINE = [
     "Completed Associate of Arts in Playwriting, Baekseok Arts University, South Korea",
   ],
   ["2022", "Moved to Australia"],
-  ["2024", "Joined Coles Supermarkets (Buderim QLD) as a Team Member"],
+  ["2024", "Joined Coles Supermarkets as a Team Member"],
   ["2025", "Commenced Bachelor of Information Technology at UniSQ"],
   ["2026", "Developed a personal portfolio website"],
   ["2026", "Built and deployed BookChive; Cheap Chopsticks in development"],
-  ["2028", "Expected graduation, UniSQ (Network & Cybersecurity major)"],
+  ["2028", "Expected graduation, UniSQ"],
 ];
 
 export default function About({ h1Cls }) {
@@ -132,8 +132,8 @@ export default function About({ h1Cls }) {
             secure, and sustainable over time.
           </p>
           <p>
-            Recently, I keep hearing how difficult security has become for people
-            working in IT. The API key incident was one example. More recently,
+            Recently, I have been hearing how difficult security has become for
+            people working in IT. The API key incident was one example. More recently,
             Check Point Research reported on thousands of hacked WordPress sites
             connected to a single operation, and The Hacker News reported that a
             critical flaw in WP Rocket, a WordPress plugin used on more than 5.5
@@ -147,8 +147,8 @@ export default function About({ h1Cls }) {
             certain that I want to work in cybersecurity.
           </p>
           <p>
-            For now, I am looking for an internship in software or IT support,
-            and I am also thinking about building a networking portfolio.
+            For now, I am looking for an internship in software or IT support, and I
+            am also planning to build a networking portfolio.
           </p>
           <p className="meta">
             Sources:{" "}

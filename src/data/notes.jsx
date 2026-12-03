@@ -52,7 +52,7 @@ const entries = [
   {
     id: "p2",
     date: "2026-11-22",
-    tags: ["systemdesign", "performance", "cloud"],
+    tags: ["system design", "performance", "cloud"],
     title: "Assumptions < Measurement",
     body: (
       <>
@@ -193,7 +193,7 @@ const entries = [
   {
     id: "p3",
     date: "2026-10-21",
-    tags: ["softwareengineering", "performance"],
+    tags: ["software engineering", "performance"],
     title: "The Importance of the Triple Constraints",
     body: (
       <>
@@ -256,7 +256,7 @@ const entries = [
   {
     id: "p4",
     date: "2026-07-28",
-    tags: ["softwareengineering", "testing"],
+    tags: ["software engineering", "testing"],
     title: "It Worked Until It Didn’t",
     body: (
       <>
@@ -375,7 +375,7 @@ const entries = [
   {
     id: "p6",
     date: "2026-12-03",
-    tags: ["ai", "learningjourney", "futureictcareers"],
+    tags: ["ai", "learning journey", "future ICT careers"],
     title: "Left Behind or Losing Skills?",
     body: (
       <>
