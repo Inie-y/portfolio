@@ -76,6 +76,31 @@ p {
 }
 
 .root {
+  --text-halo:
+    2.5px 0px 0 var(--bg),
+    1.8px 1.8px 0 var(--bg),
+    0px 2.5px 0 var(--bg),
+    -1.8px 1.8px 0 var(--bg),
+    -2.5px 0px 0 var(--bg),
+    -1.8px -1.8px 0 var(--bg),
+    0px -2.5px 0 var(--bg),
+    1.8px -1.8px 0 var(--bg),
+    4.5px 0px 0 var(--bg),
+    4.2px 1.7px 0 var(--bg),
+    3.2px 3.2px 0 var(--bg),
+    1.7px 4.2px 0 var(--bg),
+    0px 4.5px 0 var(--bg),
+    -1.7px 4.2px 0 var(--bg),
+    -3.2px 3.2px 0 var(--bg),
+    -4.2px 1.7px 0 var(--bg),
+    -4.5px 0px 0 var(--bg),
+    -4.2px -1.7px 0 var(--bg),
+    -3.2px -3.2px 0 var(--bg),
+    -1.7px -4.2px 0 var(--bg),
+    0px -4.5px 0 var(--bg),
+    1.7px -4.2px 0 var(--bg),
+    3.2px -3.2px 0 var(--bg),
+    4.2px -1.7px 0 var(--bg);
   position: relative;
   min-height: 100vh;
   overflow: hidden;

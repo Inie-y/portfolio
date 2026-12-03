@@ -141,7 +141,7 @@ export default function Projects({ h1Cls }) {
               <h2 className="project-entry__title">Cheap Chopsticks</h2>
             </div>
             <p className="muted">
-              Supermarket specials-based Korean meal recommendation web app. Eat
+              Korean meal recommendation web app based on supermarket specials. Eat
               Asian, Spend Less.
             </p>
             <ul className="project-entry__list">

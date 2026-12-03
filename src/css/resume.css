@@ -118,3 +118,14 @@
 .cv-entry__note {
   margin-top: 6px;
 }
+
+.cv-entry__stack {
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.cv-entry__bullets {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  line-height: 1.7;
+}

@@ -6,9 +6,9 @@ const TIMELINE = [
   ["2022", "Moved to Australia"],
   ["2024", "Joined Coles Supermarkets (Buderim QLD) as a Team Member"],
   ["2025", "Commenced Bachelor of Information Technology at UniSQ"],
-  ["2026", "Developed Personal Portfolio Website"],
-  ["2026", "Built and deployed BookChive; started developing Cheap Chopsticks"],
-  ["2028", "Expected Graduation, UniSQ (Network & Cybersecurity major)"],
+  ["2026", "Developed a personal portfolio website"],
+  ["2026", "Built and deployed BookChive; Cheap Chopsticks in development"],
+  ["2028", "Expected graduation, UniSQ (Network & Cybersecurity major)"],
 ];
 
 export default function About({ h1Cls }) {
@@ -21,12 +21,16 @@ export default function About({ h1Cls }) {
       <section className="action-section rise-animation" id="story">
         <div className="about-story__intro">
           <p className="action-section__title">Prologue</p>
-          <div>
+          <div className="about-story__profile">
             <img
               src={`${import.meta.env.BASE_URL}images/identity/photo.jpg`}
               alt="Sangin Yoon smiling and holding up a pair of chopsticks"
               className="profile-photo"
             />
+            <div className="about-story__caption">
+              <p className="about-story__name">Sangin Yoon</p>
+              <p className="meta">Building software from Korea to Australia.</p>
+            </div>
           </div>
         </div>
         <div className="prose">
@@ -40,14 +44,14 @@ export default function About({ h1Cls }) {
             Playwriting, and now I’m studying IT at UniSQ, majoring in Network
             &amp; Cybersecurity, with a secondary focus on Software Engineering.
             The move between those worlds felt less like a career change and
-            more like a continuation — all are about structure, logic, and
-            finding the right way to solve the problems.
+            more like a continuation — both are about structure, logic, and
+            finding the right way to solve problems.
           </p>
           <p>
             I bring a writer’s instinct for story and detail into everything I
             build. When I look at data, I look for a narrative. When I write
             code, I think about the person on the other end. I want the things I
-            make to be clear, and worth paying attention to.
+            make to be clear and worth paying attention to.
           </p>
           <p>
             Having lived in both Korea and Australia, I connect ideas across
