@@ -4,18 +4,31 @@
   gap: 16px;
 }
 
+@keyframes moonIn {
+  from {
+    filter: blur(24px);
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
 .moon-graphic--dark {
   display: block;
   width: 104px;
   height: 260px;
   margin-top: 8px;
+  background: var(--fg);
+  -webkit-mask: url(/images/home/moon.png) center no-repeat;
+  mask: url(/images/home/moon.png) center no-repeat;
   -webkit-mask-size: 104px 260px;
   mask-size: 104px 260px;
+  opacity: 0.75;
+  transition: opacity 0.8s ease;
+  animation: moonIn 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
 }
 
-.contact-section__word {
-  font-size: 26px;
-  min-height: 40px;
+.moon-graphic--dark.moon-graphic--visible {
+  opacity: 1;
 }
 
 .contact-section .item-list li {
@@ -34,11 +47,6 @@
     margin-top: -56px;
     -webkit-mask-size: 300px 750px;
     mask-size: 300px 750px;
-  }
-
-  .contact-section__word {
-    font-size: clamp(30px, 3.4vw, 48px);
-    min-height: 44px;
   }
 
   .contact-section .item-list li {
@@ -82,4 +90,21 @@
     no-repeat !important;
   mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto no-repeat !important;
   opacity: 1 !important;
+}
+
+.contact-section {
+  padding-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+@media (min-width: 821px) {
+
+.contact-section {
+    padding-top: 72px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: clamp(40px, 7vw, 120px);
+  }
 }

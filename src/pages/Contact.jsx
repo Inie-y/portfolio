@@ -42,7 +42,7 @@ export default function Contact({ h1Cls }) {
             return (
             <li
               key={id}
-              className={`item-list__item${state}`}
+              className={`item-list__item item-list__item${state}`}
               {...g.pointer(id)}
               style={{ padding: "22px 0", borderTop: "1px solid var(--line)" }}
             >

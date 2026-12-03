@@ -1,0 +1,35 @@
+.screenshot-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.image-gallery {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.image-gallery__wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 721px) {
+
+.image-gallery {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .image-gallery__wide {
+    grid-column: auto;
+  }
+
+  .root main h2[style*="3vw, 40px"] {
+    font-size: clamp(28px, 2.6vw, 36px) !important;
+  }
+}

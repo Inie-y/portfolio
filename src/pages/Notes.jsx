@@ -2,7 +2,7 @@ import { useFocusGroup } from "../hooks.js";
 import { NOTES, TAGS } from "../data/notes.jsx";
 
 const rowTitle = {
-  fontFamily: "'Archivo', system-ui, sans-serif",
+  fontFamily: "'Pretendard', system-ui, sans-serif",
   fontWeight: 600,
   fontSize: "clamp(20px, 2vw, 26px)",
   letterSpacing: "-0.015em",
@@ -55,7 +55,7 @@ export function NotesList({ h1Cls, tag, onTag, onOpen }) {
           return (
             <button
               key={n.id}
-              className={`index-item item-list__item${state}${hidden ? " item-list__item--hidden" : ""}`}
+              className={`index-item item-list__item item-list__item${state}${hidden ? " item-list__item--hidden" : ""}`}
               {...g.pointer(n.id)}
               onFocus={g.focus(n.id).onFocus}
               onClick={() => (g.cur === n.id ? onOpen(n.id) : g.set(n.id))}

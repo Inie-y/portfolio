@@ -8,7 +8,7 @@ export default function Home({ onOpen }) {
   return (
     <div>
       <section
-        className="herosec"
+        className="hero-section"
         style={{
           minHeight: "calc(100vh - 92px - 96px)",
           display: "flex",
@@ -26,7 +26,7 @@ export default function Home({ onOpen }) {
               return (
               <div key={id}>
                 <button
-                  className={`hero-nav__link${state}`}
+                  className={`hero-nav__link hero-nav__link${state}`}
                   data-move={id}
                   style={kStyle}
                   {...g.pointer(id)}

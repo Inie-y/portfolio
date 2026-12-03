@@ -107,7 +107,7 @@ export default function Projects({ h1Cls }) {
         style={{ display: "flex", flexDirection: "column" }}
       >
         <article
-          className={`item-list__item${g.cls("book")}`}
+          className={`item-list__item item-list__item${g.cls("book")}`}
           {...g.pointer("book")}
           style={articleBase}
         >
@@ -168,7 +168,7 @@ export default function Projects({ h1Cls }) {
         </article>
 
         <article
-          className={`item-list__item${g.cls("chop")}`}
+          className={`item-list__item item-list__item${g.cls("chop")}`}
           {...g.pointer("chop")}
           style={{ ...articleBase, borderBottom: "1px solid var(--line)" }}
         >
@@ -195,14 +195,6 @@ export default function Projects({ h1Cls }) {
             <p className="meta" style={{ lineHeight: 1.7 }}>
               Python · FastAPI · React · TypeScript · Supabase · Vercel
             </p>
-            <a
-              href="https://github.com/Inie-y/FridgeChef"
-              target="_blank"
-              rel="noopener"
-              style={linkStyle}
-            >
-              View on GitHub ↗
-            </a>
           </div>
         </article>
       </div>

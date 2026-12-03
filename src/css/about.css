@@ -1,0 +1,50 @@
+.action-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.action-section__title {
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px !important;
+}
+
+.keyword-highlight {
+  font-family: system-ui, sans-serif;
+  font-weight: 800;
+  color: var(--fg);
+  padding: 0 0.08em;
+  background: linear-gradient(transparent 62%, rgba(165, 169, 189, 0.45) 62%);
+}
+
+#story > div:first-child {
+  max-width: 280px;
+}
+
+@media (min-width: 761px) {
+
+.action-section,
+  #story {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  #story > div:first-child {
+    max-width: none;
+  }
+}
+
+.keyword-highlight {
+  white-space: nowrap;
+}
+
+@media (min-width: 721px) {
+
+.root .action-section__title {
+    font-size: 28px !important;
+  }
+}

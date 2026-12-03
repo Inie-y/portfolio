@@ -2,7 +2,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./css/base.css";
 import "./css/home.css";
-import "./css/layout.css";
+import "./css/about.css";
+import "./css/resume.css";
+import "./css/projects.css";
+import "./css/notes.css";
 import "./css/contact.css";
 import App from "./App.jsx";
 

@@ -3,7 +3,7 @@ export const NOTES = [
   {
     id: "p1",
     date: "2025-05-14",
-    tags: ["networking", "debugging"],
+    tags: ["webdev", "frontend", "backend"],
     title: "Understanding What Happens Behind the F12",
     body: (
       <>
@@ -52,7 +52,7 @@ export const NOTES = [
   {
     id: "p2",
     date: "2026-11-22",
-    tags: ["debugging", "reliability"],
+    tags: ["systemdesign", "performance", "cloud"],
     title: "Assumptions < Measurement",
     body: (
       <>
@@ -76,52 +76,52 @@ export const NOTES = [
           As a result, I divided the system into tasks that could be performed
           while the PC was offline and tasks that required the PC to be running.
         </p>
-        <figure className="codeblock" style={{ margin: "0 0 1.15em" }}>
-          <figcaption className="codebar">
+        <figure className="code-block" style={{ margin: "0 0 1.15em" }}>
+          <figcaption className="code-block__header">
             <span>sync-architecture.txt</span>
             <span>BookChive</span>
           </figcaption>
           <div
-            className="diagram"
+            className="code-diagram"
             role="img"
             aria-label="Architecture: the PC holds the source of truth in raw/ and runs the Flask server and sync-watch, which pulls and pushes every minute to a Cloudflare Worker. The Worker uses D1 for the book index, annotations, edits and command queue, and R2 for a book-body cache. The mobile PWA talks to the Worker."
           >
             <div>
-              <span className="n">PC</span>&nbsp;(source of truth:{" "}
-              <span className="k">raw/</span>)
+              <span className="code-diagram__name">PC</span>&nbsp;(source of truth:{" "}
+              <span className="code-diagram__keyword">raw/</span>)
             </div>
             <div>
-              <span className="c">&nbsp;├─ </span>
-              <span className="n">Flask server</span>
+              <span className="code-diagram__comment">&nbsp;├─ </span>
+              <span className="code-diagram__name">Flask server</span>
             </div>
             <div>
-              <span className="c">&nbsp;└─ </span>
-              <span className="n">sync-watch</span>
-              <span className="c">&nbsp;──</span>pull/push (
-              <span className="k">1 min</span>)<span className="c">──┐</span>
+              <span className="code-diagram__comment">&nbsp;└─ </span>
+              <span className="code-diagram__name">sync-watch</span>
+              <span className="code-diagram__comment">&nbsp;──</span>pull/push (
+              <span className="code-diagram__keyword">1 min</span>)<span className="code-diagram__comment">──┐</span>
             </div>
             <div>
-              <span className="c">{nbsp(36)}▼</span>
+              <span className="code-diagram__comment">{nbsp(36)}▼</span>
             </div>
             <div>
               {nbsp(26)}
-              <span className="n">Cloudflare Worker</span>
+              <span className="code-diagram__name">Cloudflare Worker</span>
             </div>
             <div>
-              <span className="c">{nbsp(27)}├─ </span>
-              <span className="k">D1</span>: book index, annotations, edits,
+              <span className="code-diagram__comment">{nbsp(27)}├─ </span>
+              <span className="code-diagram__keyword">D1</span>: book index, annotations, edits,
               command queue
             </div>
             <div>
-              <span className="c">{nbsp(27)}└─ </span>
-              <span className="k">R2</span>: book-body cache
+              <span className="code-diagram__comment">{nbsp(27)}└─ </span>
+              <span className="code-diagram__keyword">R2</span>: book-body cache
             </div>
             <div>
-              <span className="c">{nbsp(36)}▲</span>
+              <span className="code-diagram__comment">{nbsp(36)}▲</span>
             </div>
             <div>
               {nbsp(30)}
-              <span className="n">Mobile PWA</span>
+              <span className="code-diagram__name">Mobile PWA</span>
             </div>
           </div>
         </figure>
@@ -170,12 +170,12 @@ export const NOTES = [
             }}
           >
             <img
-              className="shot"
+              className="screenshot-image"
               src="/images/notes/2026-11-22/devlog_sync.png"
               alt="DEVLOG entry, 22 Nov 2026: while testing the phone library cache, D1 MAX(updated_at) kept moving so the cache version never matched; sync_watch.log showed a sync every 2.5 minutes re-applying the same 3 rating edits, and a utf-8 surrogate error when pulling from the phone."
             />
             <img
-              className="shot"
+              className="screenshot-image"
               src="/images/notes/2026-11-22/devlog_battery.png"
               alt="DEVLOG entry, 22 Nov 2026: Phone battery — the library list is kept on the device, and a version check decides whether to download it."
             />
@@ -208,7 +208,7 @@ export const NOTES = [
   {
     id: "p3",
     date: "2026-10-21",
-    tags: ["projectmanagement"],
+    tags: ["softwareengineering", "performance"],
     title: "The Importance of Triple Constraints",
     body: (
       <>
@@ -271,7 +271,7 @@ export const NOTES = [
   {
     id: "p4",
     date: "2026-07-28",
-    tags: ["reliability"],
+    tags: ["softwareengineering", "testing"],
     title: "It Worked Until It Didn’t",
     body: (
       <>
@@ -321,7 +321,7 @@ export const NOTES = [
   {
     id: "p5",
     date: "2026-12-01",
-    tags: ["security"],
+    tags: ["cybersecurity", "automation"],
     title: "Just Because I Could",
     body: (
       <>
@@ -389,13 +389,7 @@ export const NOTES = [
   },
 ];
 
-export const TAGS = [
-  "networking",
-  "debugging",
-  "reliability",
-  "projectmanagement",
-  "security",
-];
+export const TAGS = [...new Set(NOTES.flatMap((n) => n.tags))];
 
 // a run of non-breaking spaces, used to indent the ASCII diagram
 function nbsp(n) {

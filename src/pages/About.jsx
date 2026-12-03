@@ -28,7 +28,7 @@ export default function About({ h1Cls }) {
       <section className="action-section rise-animation" id="story">
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <p className="action-section__title">Prologue</p>
-          <div className="dot-pattern">
+          <div>
             <img
               src="/images/identity/photo.jpg"
               alt="Sangin Yoon smiling and holding up a pair of chopsticks"

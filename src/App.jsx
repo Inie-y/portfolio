@@ -73,11 +73,11 @@ export default function App({ theme = "auto" }) {
   const t = THEMES[themeName] || THEMES.light;
 
   const { view, post } = nav;
-  const h1Cls = flew ? "" : "h1in";
+  const h1Cls = flew ? "" : "heading-fade-in";
   const noteIdx = NOTES.findIndex((n) => n.id === post);
   const step = (d) =>
     go("reflections", NOTES[(noteIdx + d + NOTES.length) % NOTES.length].id);
-  const cur = (id) => (view === id ? " is-current" : "");
+  const cur = (id) => (view === id ? " navbtn--current" : "");
 
   const rootStyle = {
     "--bg": t.bg,
@@ -113,7 +113,7 @@ export default function App({ theme = "auto" }) {
             role="img"
             aria-label="N Seoul Tower on Namsan, seen from the street, drawn in dots"
           />
-          <figcaption className="hero-section__caption">Namsan, Seoul</figcaption>
+          <figcaption className="scene-caption">Namsan, Seoul</figcaption>
         </figure>
       )}
       {view === "contact" && (
@@ -123,7 +123,7 @@ export default function App({ theme = "auto" }) {
             role="img"
             aria-label="Camels walking along the beach at sunset in Broome, drawn in dots"
           />
-          <figcaption className="contact-section__caption">Broome, WA</figcaption>
+          <figcaption className="scene-caption">Broome, WA</figcaption>
         </figure>
       )}
 
@@ -173,7 +173,7 @@ export default function App({ theme = "auto" }) {
           </nav>
         </header>
 
-        <main className={"stage " + (leaving ? "is-leaving" : "")}>
+        <main className={"page-transition " + (leaving ? "page-transition--leaving" : "")}>
           {view === "home" && <Home onOpen={go} />}
           {view === "identity" && <About h1Cls={h1Cls} />}
           {view === "resume" && <Resume h1Cls={h1Cls} />}
@@ -212,7 +212,7 @@ export default function App({ theme = "auto" }) {
             }}
           >
             <span>© 2026 Sangin Yoon</span>
-            <nav className="flinks" aria-label="Contact links">
+            <nav className="footer-links" aria-label="Contact links">
               <a href={"mailto:" + email}>{email}</a>
               <a
                 href="https://github.com/Inie-y"
