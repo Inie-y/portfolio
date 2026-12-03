@@ -1,6 +1,6 @@
 export default function Resume({ h1Cls }) {
   const download = () => {
-    window.open("/pdf/resume.pdf", "_blank", "noopener");
+    window.open(`${import.meta.env.BASE_URL}pdf/resume.pdf`, "_blank", "noopener");
   };
 
   return (
@@ -17,7 +17,7 @@ export default function Resume({ h1Cls }) {
           aria-label="Download résumé as PDF"
         >
           <img
-            src="/images/resume/thumbnail.png"
+            src={`${import.meta.env.BASE_URL}images/resume/thumbnail.png`}
             alt="Résumé thumbnail"
             className="resource-download__thumbnail"
           />

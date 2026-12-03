@@ -23,7 +23,7 @@ export default function About({ h1Cls }) {
           <p className="action-section__title">Prologue</p>
           <div>
             <img
-              src="/images/identity/photo.jpg"
+              src={`${import.meta.env.BASE_URL}images/identity/photo.jpg`}
               alt="Sangin Yoon smiling and holding up a pair of chopsticks"
               className="profile-photo"
             />

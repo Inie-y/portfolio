@@ -108,23 +108,23 @@ export default function Projects({ h1Cls }) {
           </div>
           <img
             className="screenshot-image"
-            src="/images/works/bookchive/library_desktop.png"
+            src={`${import.meta.env.BASE_URL}images/works/bookchive/library_desktop.png`}
             alt="BookChive desktop library: continue-reading card and a list of saved works with ratings and tags"
           />
           <div className="image-gallery">
             <img
               className="screenshot-image image-gallery__wide"
-              src="/images/works/bookchive/reader_desktop.png"
+              src={`${import.meta.env.BASE_URL}images/works/bookchive/reader_desktop.png`}
               alt="BookChive desktop reader with a highlighted passage and page controls"
             />
             <img
               className="screenshot-image"
-              src="/images/works/bookchive/library_mobile.png"
+              src={`${import.meta.env.BASE_URL}images/works/bookchive/library_mobile.png`}
               alt="BookChive mobile library view"
             />
             <img
               className="screenshot-image"
-              src="/images/works/bookchive/reader_mobile.png"
+              src={`${import.meta.env.BASE_URL}images/works/bookchive/reader_mobile.png`}
               alt="BookChive mobile reader view"
             />
           </div>
