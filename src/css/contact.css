@@ -47,13 +47,8 @@
   mask: url(/images/home/moon.png) center no-repeat;
   -webkit-mask-size: 104px 260px;
   mask-size: 104px 260px;
-  opacity: 0.75;
-  transition: opacity 0.8s ease;
-  animation: moonIn 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
-}
-
-.moon-graphic--dark.moon-graphic--visible {
   opacity: 1;
+  animation: moonIn 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
 }
 
 @media (min-width: 821px) {

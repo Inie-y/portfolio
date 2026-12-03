@@ -146,7 +146,7 @@ export default function App({ theme = "auto" }) {
           {view === "contact" && <Contact h1Cls={h1Cls} />}
         </main>
 
-        {view !== "contact" && <Footer />}
+        {view !== "contact" && <Footer showProfile={view === "home"} />}
       </div>
     </div>
   );

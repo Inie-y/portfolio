@@ -59,7 +59,7 @@ export default function Contact({ h1Cls }) {
         </ul>
       </div>
       <div
-        className={"moon-graphic--dark " + (g.cur ? "moon-graphic--visible" : "")}
+        className="moon-graphic--dark"
         role="img"
         aria-label="The full moon over Roebuck Bay, Broome, with its staircase reflection, drawn in dots"
       />

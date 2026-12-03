@@ -43,7 +43,7 @@ export function NotesList({ h1Cls, tag, onTag, onOpen }) {
               onClick={() => (g.cur === n.id ? onOpen(n.id) : g.set(n.id))}
             >
               <span className="index-item__title">{n.title}</span>
-              <span className="meta opt">{n.date}</span>
+              <span className="meta index-item__date">{n.date}</span>
             </button>
           );
         })}
