@@ -20,7 +20,7 @@ const entries = [
   {
     id: "p1",
     date: "2025-05-14",
-    tags: ["webdev", "frontend", "backend"],
+    tags: ["cybersecurity", "goals"],
     title: "Understanding What Happens Behind F12",
     body: (
       <>
@@ -69,7 +69,7 @@ const entries = [
   {
     id: "p2",
     date: "2026-11-22",
-    tags: ["system design", "performance", "cloud"],
+    tags: ["software engineering", "performance"],
     title: "Assumptions < Measurement",
     body: (
       <>
@@ -167,7 +167,7 @@ const entries = [
   {
     id: "p3",
     date: "2026-10-21",
-    tags: ["software engineering", "performance"],
+    tags: ["software engineering", "performance", "career management"],
     title: "The Importance of the Triple Constraints",
     body: (
       <>
@@ -205,12 +205,18 @@ const entries = [
           caption="Later update: includes measurements taken after this note was written."
           columns={["Operation", "Before", "After"]}
           rows={[
+            ["Library loading, 6,000 items", "~10 s", "~2 s"],
             ["API cold start (June)", "1,755 ms", "319 ms"],
             ["Series grouping (July)", "16.2 s", "1.5 s"],
             ["New search query (November)", "1.7 s", "0.25 s"],
             ["Phone: first card, no cache vs. cached (November)", "34.6 s", "3.7 s"],
           ]}
         />
+        <p>
+          In Triple Constraints terms, this table shows what unplanned scope did
+          to quality. Every row is a slowdown or limit that I had to spend extra
+          time on after the features were already there.
+        </p>
         <p>
           Looking back, BookChive started as a small Python script consisting of
           around twenty lines of code. Today, it has evolved into a much more
@@ -237,6 +243,12 @@ const entries = [
             { day: 217, lines: 108627, label: "108,627", below: true },
           ]}
         />
+        <p>
+          The chart is mainly a picture of scope, using lines of code as a rough
+          measure. It does not measure time or cost directly: there was no
+          budget, so the real cost of that growth was my own hours spent building
+          and maintaining it.
+        </p>
         <FlowDiagram
           title="BookChive today"
           subtitle="Simplified data flow"
@@ -271,7 +283,7 @@ const entries = [
   {
     id: "p4",
     date: "2026-07-28",
-    tags: ["software engineering", "testing"],
+    tags: ["software engineering", "career management"],
     title: "It Worked Until It Didn’t",
     body: (
       <>
@@ -346,7 +358,7 @@ const entries = [
   {
     id: "p5",
     date: "2026-12-01",
-    tags: ["cybersecurity", "automation"],
+    tags: ["cybersecurity", "career management"],
     title: "Just Because I Could",
     body: (
       <>
@@ -356,6 +368,7 @@ const entries = [
         </p>
         <NoteImage
           src="images/notes/2026-12-01/1-code-unblock.png"
+          scroll
           alt="Excerpt from the browser extension script that restores text selection and right-click by overriding user-select styles and blocking page event handlers."
         />
         <p>
@@ -440,7 +453,7 @@ const entries = [
   {
     id: "p6",
     date: "2026-12-03",
-    tags: ["ai", "learning journey", "future ICT careers"],
+    tags: ["AI", "career management", "goals"],
     title: "Left Behind or Losing Skills?",
     body: (
       <>
@@ -495,6 +508,16 @@ const entries = [
           understood it, and I confirmed it by inspecting its packets. It was the
           best I could do.
         </p>
+        <NoteTable
+          title="How I used AI in two projects"
+          columns={["", "BookChive", "Cheap Chopsticks"]}
+          rows={[
+            ["Role of AI", "Used actively", "Tutor: my own answer first, then hints"],
+            ["Starting point", "Most technologies first met through AI", "A wish to use AI as little as possible"],
+            ["Result", "A reader app of reasonably good quality", "Sales data from the half-price page"],
+            ["My understanding", "A lot of logic still not fully understood", "Understood, and checked by inspecting packets"],
+          ]}
+        />
         <p className="emphasis">
           The AI code was productive, but I never felt that I was growing.
         </p>
@@ -512,10 +535,10 @@ export const NOTES = [...entries].sort((a, b) => b.date.localeCompare(a.date));
 export const TAGS = [...new Set(NOTES.flatMap((n) => n.tags))];
 
 // a full-width article image; click to open it at full size
-function NoteImage({ src, alt }) {
+function NoteImage({ src, alt, scroll }) {
   const url = import.meta.env.BASE_URL + src;
   return (
-    <figure className="note-figure">
+    <figure className={"note-figure" + (scroll ? " note-figure--scroll" : "")}>
       <a href={url} target="_blank" rel="noopener">
         <img className="image" src={url} alt={alt} loading="lazy" />
       </a>

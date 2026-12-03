@@ -226,3 +226,23 @@ main h1 {
     mask-size: 100% 100%;
   }
 }
+
+/* narrow screens: the drawing gets its own band above the text, so the tower never crosses it */
+@media (max-width: 720px) {
+  .hero-section__background {
+    top: 128px;
+    bottom: auto;
+    height: 232px;
+  }
+
+  .hero-section__graphic {
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: 50% 100%;
+    mask-position: 50% 100%;
+  }
+
+  .hero-section {
+    padding-top: 264px;
+  }
+}

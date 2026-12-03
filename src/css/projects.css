@@ -35,8 +35,8 @@
 }
 
 .project-entry__title {
-  font-size: clamp(28px, 3vw, 40px);
-  letter-spacing: -0.025em;
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.015em;
 }
 
 .project-entry__list {
@@ -88,10 +88,4 @@
   justify-content: center;
   min-width: 44px;
   text-decoration: none;
-}
-
-@media (min-width: 721px) {
-  .project-entry__title {
-    font-size: clamp(28px, 2.6vw, 36px);
-  }
 }
