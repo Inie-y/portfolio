@@ -1,7 +1,32 @@
-/* ===== contact, phone first: smaller words, the moon beside them ===== */
+/* ===== contact: phone first ===== */
 .contact-section {
-  grid-template-columns: minmax(0, 1fr) 104px;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding-top: 48px;
+}
+
+.contact-section__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.contact-section__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-section__item {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact-section__label {
+  text-decoration: none;
 }
 
 @keyframes moonIn {
@@ -31,14 +56,15 @@
   opacity: 1;
 }
 
-.contact-section .item-list li {
-  padding: 14px 0 !important;
-}
-
 @media (min-width: 821px) {
   .contact-section {
+    padding-top: 72px;
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: clamp(40px, 7vw, 120px);
+  }
+
+  .contact-section__item {
+    padding: 22px 0;
   }
 
   .moon-graphic--dark {
@@ -47,10 +73,6 @@
     margin-top: -56px;
     -webkit-mask-size: 300px 750px;
     mask-size: 300px 750px;
-  }
-
-  .contact-section .item-list li {
-    padding: 22px 0 !important;
   }
 }
 
@@ -61,50 +83,14 @@
   margin: 0;
   z-index: 0;
   overflow: hidden;
+  container-type: size;
 }
 
 .contact-section__graphic {
   position: absolute;
   inset: 0;
   background: var(--fg);
-  -webkit-mask: url(/images/contact/bg_camels_base.png) 61% 100% / cover
-    no-repeat;
-  mask: url(/images/contact/bg_camels_base.png) 61% 100% / cover no-repeat;
-  opacity: 0.7;
-}
-
-@media (min-width: 721px) {
-  .contact-section__graphic {
-    -webkit-mask-position: 50% 100%;
-    mask-position: 50% 100%;
-  }
-}
-
-/* contact as one scene: camels sized by width (no blow-up), the moon stands on the same horizon and lays its staircase on the same water */
-.contact-section__background {
-  container-type: size;
-}
-
-.contact-section__background .contact-section__graphic {
   -webkit-mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto
-    no-repeat !important;
-  mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto no-repeat !important;
-  opacity: 1 !important;
-}
-
-.contact-section {
-  padding-top: 48px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
-}
-
-@media (min-width: 821px) {
-
-.contact-section {
-    padding-top: 72px;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: clamp(40px, 7vw, 120px);
-  }
+    no-repeat;
+  mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto no-repeat;
 }

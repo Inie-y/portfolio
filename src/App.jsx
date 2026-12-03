@@ -95,13 +95,6 @@ export default function App({ theme = "auto" }) {
     "--tx": "0px",
     "--ty": "0px",
     "--sc": 1,
-    position: "relative",
-    minHeight: "100vh",
-    overflow: "hidden",
-    background: "var(--bg)",
-    color: "var(--fg)",
-    fontFamily: "'Geist', system-ui, sans-serif",
-    transition: "background .4s, color .4s",
   };
 
   return (
@@ -127,29 +120,10 @@ export default function App({ theme = "auto" }) {
         </figure>
       )}
 
-      <div
-        style={{
-          position: "relative",
-          zIndex: 2,
-          maxWidth: "1040px",
-          margin: "0 auto",
-          padding: "24px clamp(20px, 5vw, 64px) 96px",
-        }}
-      >
-        <header
-          data-top=""
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "8px 24px",
-            flexWrap: "wrap",
-            paddingBottom: "8px",
-          }}
-        >
+      <div className="page-container">
+        <header data-top="" className="site-header">
           <button
-            className="navbtn"
-            style={{ color: "var(--fg)", fontWeight: 600 }}
+            className="navbtn navbtn--brand"
             onClick={() => go("home")}
           >
             Sangin Yoon
@@ -198,19 +172,7 @@ export default function App({ theme = "auto" }) {
         </main>
 
         {view !== "contact" && (
-          <footer
-            className="meta"
-            style={{
-              marginTop: "120px",
-              paddingTop: "20px",
-              borderTop: "1px solid var(--line)",
-              display: "flex",
-              justifyContent: "space-between",
-              gap: "16px",
-              flexWrap: "wrap",
-              alignItems: "center",
-            }}
-          >
+          <footer className="meta site-footer">
             <span>© 2026 Sangin Yoon</span>
             <nav className="footer-links" aria-label="Contact links">
               <a href={"mailto:" + email}>{email}</a>

@@ -1,3 +1,20 @@
+.resume-page {
+  padding-top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.resume-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.resume-sheet {
+  border-bottom: 1px solid var(--line);
+}
+
 .cv-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -18,7 +35,7 @@
 }
 
 .key-value-list dd {
-  margin: 0 0 10px;
+  margin: 0;
 }
 
 @media (min-width: 721px) {
@@ -35,10 +52,6 @@
   .key-value-list {
     grid-template-columns: 140px minmax(0, 1fr);
     gap: 10px 20px;
-  }
-
-  .key-value-list dd {
-    margin: 0;
   }
 }
 
@@ -63,4 +76,45 @@
 .resource-download:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 4px;
+}
+
+.resource-download__thumbnail {
+  width: 56px;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.resource-download__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.resource-download__label {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.cv-entry__summary {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+.cv-entry__list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cv-entry__title {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.cv-entry__note {
+  margin-top: 6px;
 }

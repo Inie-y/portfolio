@@ -13,31 +13,19 @@ const TIMELINE = [
 
 export default function About({ h1Cls }) {
   return (
-    <div
-      style={{
-        paddingTop: "72px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "40px",
-      }}
-    >
+    <div className="about-page">
       <h1 eyebrow="Professional Identity" h1Cls={h1Cls}>
         About
       </h1>
 
       <section className="action-section rise-animation" id="story">
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div className="about-story__intro">
           <p className="action-section__title">Prologue</p>
           <div>
             <img
               src="/images/identity/photo.jpg"
               alt="Sangin Yoon smiling and holding up a pair of chopsticks"
-              style={{
-                width: "100%",
-                aspectRatio: "1 / 1",
-                objectFit: "cover",
-                display: "block",
-              }}
+              className="profile-photo"
             />
           </div>
         </div>
@@ -145,19 +133,14 @@ export default function About({ h1Cls }) {
         <h2 className="meta section-heading">
           Timeline
         </h2>
-        <dl style={{ margin: 0, borderBottom: "1px solid var(--line)" }}>
+        <dl className="timeline">
           {TIMELINE.map(([year, text], i) => (
             <div
               key={i}
-              className="two-column-row"
-              style={{
-                padding: "14px 0",
-                borderTop: "1px solid var(--line)",
-                gridTemplateColumns: "80px minmax(0,1fr)",
-              }}
+              className="two-column-row timeline__row"
             >
               <dt className="meta">{year}</dt>
-              <dd style={{ margin: 0 }}>{text}</dd>
+              <dd className="timeline__text">{text}</dd>
             </div>
           ))}
         </dl>

@@ -1,26 +1,5 @@
 import { useFocusGroup } from "../hooks.js";
 
-const articleBase = {
-  padding: "36px 0",
-  borderTop: "1px solid var(--line)",
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
-  gap: "32px",
-};
-const colStyle = { display: "flex", flexDirection: "column", gap: "14px" };
-const titleRow = { display: "flex", alignItems: "center", gap: "14px" };
-const h2Style = {
-  fontSize: "clamp(28px, 3vw, 40px)",
-  letterSpacing: "-0.025em",
-};
-const ulStyle = { margin: "6px 0 0", paddingLeft: "18px", lineHeight: 1.7 };
-const linkStyle = {
-  alignSelf: "flex-start",
-  minHeight: "44px",
-  display: "inline-flex",
-  alignItems: "center",
-};
-
 function BookChiveLogo() {
   return (
     <svg
@@ -29,12 +8,7 @@ function BookChiveLogo() {
       height="44"
       role="img"
       aria-label="BookChive logo"
-      style={{
-        flex: "none",
-        display: "block",
-        borderRadius: "10px",
-        boxShadow: "0 0 0 1px var(--line)",
-      }}
+      className="project-logo project-logo--bordered"
     >
       <rect width="136" height="136" rx="30" fill="#FFFFFF" />
       <rect x="36" y="34" width="64" height="66" fill="#D7E3FB" />
@@ -60,7 +34,7 @@ function ChopsticksLogo() {
       height="44"
       role="img"
       aria-label="Cheap Chopsticks logo"
-      style={{ flex: "none", display: "block", borderRadius: "10px" }}
+      className="project-logo"
     >
       <rect width="136" height="136" rx="30" fill="#E5483A" />
       <polygon
@@ -91,33 +65,22 @@ function ChopsticksLogo() {
 export default function Projects({ h1Cls }) {
   const g = useFocusGroup();
   return (
-    <div
-      style={{
-        paddingTop: "72px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "40px",
-      }}
-    >
+    <div className="projects-page">
       <h1 eyebrow="Artefacts" h1Cls={h1Cls}>
         Projects
       </h1>
-      <div
-        className="item-list rise-animation"
-        style={{ display: "flex", flexDirection: "column" }}
-      >
+      <div className="item-list project-list rise-animation">
         <article
-          className={`item-list__item item-list__item${g.cls("book")}`}
+          className={`item-list__item project-entry item-list__item${g.cls("book")}`}
           {...g.pointer("book")}
-          style={articleBase}
         >
-          <div style={colStyle}>
-            <div style={titleRow}>
+          <div className="project-entry__body">
+            <div className="project-entry__title-row">
               <BookChiveLogo />
-              <h2 style={h2Style}>BookChive</h2>
+              <h2 className="project-entry__title">BookChive</h2>
             </div>
             <p className="muted">Personal reading archive and mobile reader</p>
-            <ul style={ulStyle}>
+            <ul className="project-entry__list">
               <li>
                 Synced local PC data with Cloudflare for offline mobile access
                 and deferred edits.
@@ -130,7 +93,7 @@ export default function Projects({ h1Cls }) {
                 user-confirmed suggestions to prevent missing episodes.
               </li>
             </ul>
-            <p className="meta" style={{ lineHeight: 1.7 }}>
+            <p className="meta project-entry__stack">
               Python · Flask · SQLite · React · TypeScript · Cloudflare
               (Workers, D1, R2)
             </p>
@@ -138,7 +101,7 @@ export default function Projects({ h1Cls }) {
               href="https://github.com/Inie-y/BookChive-public"
               target="_blank"
               rel="noopener"
-              style={linkStyle}
+              className="project-entry__link"
             >
               View on GitHub ↗
             </a>
@@ -168,21 +131,20 @@ export default function Projects({ h1Cls }) {
         </article>
 
         <article
-          className={`item-list__item item-list__item${g.cls("chop")}`}
+          className={`item-list__item project-entry project-entry--last item-list__item${g.cls("chop")}`}
           {...g.pointer("chop")}
-          style={{ ...articleBase, borderBottom: "1px solid var(--line)" }}
         >
-          <div style={colStyle}>
+          <div className="project-entry__body">
             <p className="meta">In development</p>
-            <div style={titleRow}>
+            <div className="project-entry__title-row">
               <ChopsticksLogo />
-              <h2 style={h2Style}>Cheap Chopsticks</h2>
+              <h2 className="project-entry__title">Cheap Chopsticks</h2>
             </div>
             <p className="muted">
               Supermarket specials-based Korean meal recommendation web app. Eat
               Asian, Spend Less.
             </p>
-            <ul style={ulStyle}>
+            <ul className="project-entry__list">
               <li>
                 Developing a web application that connects supermarket specials
                 with Korean recipes and estimated meal costs.
@@ -192,7 +154,7 @@ export default function Projects({ h1Cls }) {
                 and cost information.
               </li>
             </ul>
-            <p className="meta" style={{ lineHeight: 1.7 }}>
+            <p className="meta project-entry__stack">
               Python · FastAPI · React · TypeScript · Supabase · Vercel
             </p>
           </div>

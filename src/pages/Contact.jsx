@@ -1,7 +1,7 @@
 import { useFocusGroup } from "../hooks.js";
 
 const LINKS = [
-  { id: "l1", label: "Email", href: "mailto:inie.yoon86@gmail.com" },
+  { id: "l1", label: "inie.yoon86@gmail.com", href: "mailto:inie.yoon86@gmail.com" },
   {
     id: "l2",
     label: "GitHub",
@@ -22,29 +22,22 @@ export default function Contact({ h1Cls }) {
 
   return (
     <div className="contact-section">
-      <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
+      <div className="contact-section__intro">
         <h1
           className={h1Cls}
         >
           Contact
         </h1>
         <ul
-          className="item-list rise-animation"
-          style={{
-            margin: 0,
-            padding: 0,
-            listStyle: "none",
-            borderBottom: "1px solid var(--line)",
-          }}
+          className="item-list contact-section__list rise-animation"
         >
           {LINKS.map(({ id, label, href, external }) => {
             const state = g.cls(id);
             return (
             <li
               key={id}
-              className={`item-list__item item-list__item${state}`}
+              className={`item-list__item item-list__item${state} contact-section__item`}
               {...g.pointer(id)}
-              style={{ padding: "22px 0", borderTop: "1px solid var(--line)" }}
             >
               {href ? (
                 <a
@@ -56,7 +49,7 @@ export default function Contact({ h1Cls }) {
                   {label} <span aria-hidden="true">↗</span>
                 </a>
               ) : (
-                <span className="emphasis" style={{ textDecoration: "none" }}>
+                <span className="emphasis contact-section__label">
                   {label}
                 </span>
               )}

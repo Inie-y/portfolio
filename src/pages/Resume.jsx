@@ -1,20 +1,11 @@
-const h3Style = { fontSize: "19px", marginBottom: "4px" };
-
 export default function Resume({ h1Cls }) {
   const download = () => {
     window.open("/pdf/resume.pdf", "_blank", "noopener");
   };
 
   return (
-    <div
-      style={{
-        paddingTop: "72px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "40px",
-      }}
-    >
-      <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+    <div className="resume-page">
+      <div className="resume-header">
         <h1
           className={h1Cls}
         >
@@ -28,23 +19,10 @@ export default function Resume({ h1Cls }) {
           <img
             src="/images/resume/thumbnail.png"
             alt="Résumé thumbnail"
-            style={{
-              width: "56px",
-              height: "auto",
-              display: "block",
-              borderRadius: "4px",
-              boxShadow: "0 0 0 1px var(--line)",
-            }}
+            className="resource-download__thumbnail"
           />
-          <span
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "2px",
-              textAlign: "left",
-            }}
-          >
-            <span style={{ fontWeight: 500, fontSize: "15px" }}>
+          <span className="resource-download__text">
+            <span className="resource-download__label">
               Download résumé ↓
             </span>
             <span className="meta">PDF · 1 page</span>
@@ -52,10 +30,10 @@ export default function Resume({ h1Cls }) {
         </button>
       </div>
 
-      <div className="rise-animation" style={{ borderBottom: "1px solid var(--line)" }}>
+      <div className="rise-animation resume-sheet">
         <section className="cv-entry">
           <h2 className="meta section-heading">Summary</h2>
-          <p style={{ fontSize: "18px", lineHeight: 1.7, maxWidth: "60ch" }}>
+          <p className="cv-entry__summary">
             IT student majoring in Network &amp; Cybersecurity with practical
             experience in software development, cloud deployment and system
             optimisation. Built and deployed web applications, implemented
@@ -67,12 +45,10 @@ export default function Resume({ h1Cls }) {
 
         <section className="cv-entry">
           <h2 className="meta section-heading">Education</h2>
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "22px" }}
-          >
+          <div className="cv-entry__list">
             <div className="two-column-row">
               <div>
-                <h3 style={h3Style}>Bachelor of Information Technology</h3>
+                <h3 className="cv-entry__title">Bachelor of Information Technology</h3>
                 <p>UniSQ (University of Southern Queensland)</p>
                 <p className="muted">
                   Network &amp; Cybersecurity major | Software Engineering Focus
@@ -82,7 +58,7 @@ export default function Resume({ h1Cls }) {
             </div>
             <div className="two-column-row">
               <div>
-                <h3 style={h3Style}>Associate of Arts in Playwriting</h3>
+                <h3 className="cv-entry__title">Associate of Arts in Playwriting</h3>
                 <p>Baekseok Arts University, South Korea</p>
               </div>
               <span className="meta">2022</span>
@@ -94,9 +70,9 @@ export default function Resume({ h1Cls }) {
           <h2 className="meta section-heading">Experience</h2>
           <div className="two-column-row">
             <div>
-              <h3 style={h3Style}>Team Member</h3>
+              <h3 className="cv-entry__title">Team Member</h3>
               <p>Coles Supermarkets, Buderim QLD</p>
-              <p className="muted" style={{ marginTop: "6px" }}>
+              <p className="muted cv-entry__note">
                 Supported daily store operations and customer service in a
                 fast-paced environment.
               </p>
@@ -109,15 +85,15 @@ export default function Resume({ h1Cls }) {
           <h2 className="meta section-heading">Technical Skills</h2>
           <dl className="key-value-list">
             <dt className="muted">Programming</dt>
-            <dd style={{ margin: 0 }}>Python, JavaScript, SQL</dd>
+            <dd>Python, JavaScript, SQL</dd>
             <dt className="muted">Web</dt>
-            <dd style={{ margin: 0 }}>HTML, CSS, React, TypeScript</dd>
+            <dd>HTML, CSS, React, TypeScript</dd>
             <dt className="muted">Frameworks</dt>
-            <dd style={{ margin: 0 }}>Flask, FastAPI</dd>
+            <dd>Flask, FastAPI</dd>
             <dt className="muted">Networking</dt>
-            <dd style={{ margin: 0 }}>TCP/IP, HTTP, DNS</dd>
+            <dd>TCP/IP, HTTP, DNS</dd>
             <dt className="muted">Cloud &amp; Tools</dt>
-            <dd style={{ margin: 0 }}>Git, Vercel, Cloudflare, Supabase</dd>
+            <dd>Git, Vercel, Cloudflare, Supabase</dd>
           </dl>
         </section>
 

@@ -76,7 +76,7 @@ export const NOTES = [
           As a result, I divided the system into tasks that could be performed
           while the PC was offline and tasks that required the PC to be running.
         </p>
-        <figure className="code-block" style={{ margin: "0 0 1.15em" }}>
+        <figure className="code-block">
           <figcaption className="code-block__header">
             <span>sync-architecture.txt</span>
             <span>BookChive</span>
@@ -152,23 +152,8 @@ export const NOTES = [
           activity, I found that there were zero network requests while the
           application was open. Since the server was offline, this made sense.
         </p>
-        <figure
-          style={{
-            margin: "0 0 1.15em",
-            display: "flex",
-            flexDirection: "column",
-            gap: "10px",
-          }}
-        >
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-              gap: "12px",
-              alignItems: "start",
-            }}
-          >
+        <figure className="note-figure">
+          <div className="note-figure__images">
             <img
               className="screenshot-image"
               src="/images/notes/2026-11-22/devlog_sync.png"
