@@ -129,12 +129,12 @@ const entries = [
         <figure className="note-figure">
           <div className="note-figure__images">
             <img
-              className="screenshot-image"
+              className="image"
               src={`${import.meta.env.BASE_URL}images/notes/2026-11-22/devlog_sync.png`}
               alt="DEVLOG entry, 22 Nov 2026: while testing the phone library cache, D1 MAX(updated_at) kept moving so the cache version never matched; sync_watch.log showed a sync every 2.5 minutes re-applying the same 3 rating edits, and a utf-8 surrogate error when pulling from the phone."
             />
             <img
-              className="screenshot-image"
+              className="image"
               src={`${import.meta.env.BASE_URL}images/notes/2026-11-22/devlog_battery.png`}
               alt="DEVLOG entry, 22 Nov 2026: Phone battery — the library list is kept on the device, and a version check decides whether to download it."
             />
@@ -517,7 +517,7 @@ function NoteImage({ src, alt }) {
   return (
     <figure className="note-figure">
       <a href={url} target="_blank" rel="noopener">
-        <img className="screenshot-image" src={url} alt={alt} loading="lazy" />
+        <img className="image" src={url} alt={alt} loading="lazy" />
       </a>
     </figure>
   );

@@ -7,7 +7,7 @@ export default function Footer({ showProfile }) {
     <footer className="meta site-footer">
       {showProfile && (
         <div className="site-footer__profile">
-          <span className="site-footer__photo">
+          <span className="image site-footer__photo">
             <img
               className="site-footer__image"
               src={`${import.meta.env.BASE_URL}images/identity/photo2.jpg`}

@@ -19,7 +19,7 @@ export default function Resume({ h1Cls }) {
           <img
             src={`${import.meta.env.BASE_URL}images/resume/thumbnail.png`}
             alt="Résumé thumbnail"
-            className="resource-download__thumbnail"
+            className="image resource-download__thumbnail"
           />
           <span className="resource-download__text">
             <span className="card__title">

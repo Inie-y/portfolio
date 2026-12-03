@@ -40,6 +40,15 @@ p {
   gap: 6px;
 }
 
+/* shared look for all photos and screenshots; each place only overrides its size */
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
 .card {
   display: flex;
   padding: 4px 8px;

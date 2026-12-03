@@ -8,7 +8,7 @@ export default function Carousel({ label, slides }) {
 
   return (
     <div className="carousel" role="group" aria-label={label}>
-      <img className="screenshot-image" src={src} alt={alt} />
+      <img className="image" src={src} alt={alt} />
       <div className="carousel__controls">
         <button
           type="button"

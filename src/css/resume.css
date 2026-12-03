@@ -65,9 +65,6 @@
 
 .resource-download__thumbnail {
   width: 40px;
-  height: auto;
-  display: block;
-  box-shadow: 0 0 0 1px var(--line);
 }
 
 .resource-download__text {

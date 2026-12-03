@@ -59,20 +59,10 @@
 .project-logo {
   flex: none;
   display: block;
-  border-radius: 10px;
 }
 
 .project-logo--bordered {
   box-shadow: 0 0 0 1px var(--line);
-}
-
-.screenshot-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
 }
 
 .carousel {
@@ -82,7 +72,7 @@
   gap: 4px;
 }
 
-.carousel .screenshot-image {
+.carousel .image {
   aspect-ratio: 64 / 43;
   object-fit: contain;
 }

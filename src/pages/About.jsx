@@ -26,7 +26,7 @@ export default function About({ h1Cls }) {
             <img
               src={`${import.meta.env.BASE_URL}images/identity/photo.jpg`}
               alt="Sangin Yoon smiling and holding up a pair of chopsticks"
-              className="profile-photo"
+              className="image profile-photo"
             />
             <div className="about-story__caption">
               <p className="about-story__name">Sangin Yoon</p>

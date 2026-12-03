@@ -41,12 +41,10 @@
 }
 
 .profile-photo {
-  display: block;
   flex: none;
   width: 80px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 50%;
 }
 
 .keyword-highlight {
@@ -93,6 +91,5 @@
   .profile-photo {
     flex: auto;
     width: 100%;
-    border-radius: 0;
   }
 }
