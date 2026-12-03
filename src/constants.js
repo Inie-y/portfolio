@@ -1,5 +1,5 @@
 export const BIO =
-  "IT student at UniSQ, majoring in Network & Cybersecurity with a software engineering focus.";
+  "IT student at UniSQ, majoring in Network & Cybersecurity with a software engineering focus. Looking for an internship in software or IT support, with the goal of working in cybersecurity.";
 
 export const TAGLINE =
   "A playwright crafts stories. A developer crafts code. I do both.";

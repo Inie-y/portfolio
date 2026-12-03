@@ -7,9 +7,10 @@ export function NotesList({ h1Cls, tag, onTag, onOpen }) {
 
   return (
     <div className="notes-page">
-      <h1 eyebrow="Reflections" h1Cls={h1Cls}>
-        Notes
-      </h1>
+      <header className="page-header">
+        <p className="meta page-header__eyebrow">Reflections</p>
+        <h1 className={h1Cls}>Notes</h1>
+      </header>
 
       <nav aria-label="Filter by tag" className="tag-list rise-animation">
         <button

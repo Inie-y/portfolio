@@ -383,43 +383,52 @@ const entries = [
           Kim Jaeseo, a developer in Korea, once said that if you do not use AI,
           you fall behind, and if you do use AI, you regress.
         </p>
-        <p>
-          I thought of that sentence back in my networking class. I could not
-          yet understand the seven layers properly, and checking packets felt
-          far too difficult. Many unfamiliar types of packets poured in every
-          second, and I tried to use AI to work through them.
+        <p className="meta">
+          Source:{" "}
+          <a
+            href="https://www.youtube.com/post/Ugkxb_z4I7uPFHVqWbvN3GzXotdyi2yQWZgV"
+            target="_blank"
+            rel="noopener"
+          >
+            Kim Jaeseo, YouTube community post ↗
+          </a>
         </p>
         <p>
-          I use AI actively in another project, BookChive. Almost every language
-          and technology in it, such as Flask, cloud services, and TypeScript,
-          was something I first encountered through AI, and I still do not
-          understand much of the logic behind them.
+          I faced a small version of that question in my networking class. I could
+          not yet understand the seven layers properly, and reading packets was far
+          harder than I expected. Many unfamiliar types of packets appeared every
+          second, so I turned to AI to help me work through them.
         </p>
         <p>
-          Even so, the productivity was high enough that, as a student, I was
-          able to complete a reasonably good reader app. However, while working
-          on BookChive, I felt frustrated that my understanding had a limit even
-          though my productivity did not. I wanted to try a project that
-          minimised the use of AI.
+          I also use AI actively in another project, BookChive. Almost every
+          language and technology in it, including Flask, cloud services, and
+          TypeScript, was something I first met through AI, and there is still a
+          lot of logic in it that I do not fully understand.
         </p>
         <p>
-          For Cheap Chopsticks, I had to find sales information from Coles, and
-          that turned out to be difficult. I used AI to solve part of it, but
-          uploading next week’s catalogue failed. I could not understand the
-          logic either. It felt like a rough fix, and because I did not
-          understand it, it left me uncomfortable.
+          Even so, the productivity was real. As a student, I was able to finish a
+          reader app of reasonably good quality. However, the more I worked on
+          BookChive, the more frustrated I became that my understanding had a
+          limit even though my productivity did not. That made me want to try a
+          project where I used AI as little as possible.
         </p>
         <p>
-          Since this was a personal project, I decided to use what I had built
-          myself instead of what AI had built. For me, minimising AI meant using
-          it as a tutor. After checking an answer on my own, I would ask whether
-          it was right and only take hints.
+          That project was Cheap Chopsticks, which needed sales information from
+          Coles. Finding it turned out to be difficult. I used AI to solve part of
+          the problem, but uploading next week’s catalogue still failed, and I
+          could not understand the logic behind the code either. It felt like a
+          rough fix, and not understanding it left me uneasy.
         </p>
         <p>
-          I found another site that returns sales information for Coles and
-          Woolworths and used that instead. At least I understood it, and I
-          confirmed it by inspecting that site’s packets. It was the best I
-          could do.
+          Since this was a personal project, I decided to connect and use the
+          information from a web page I had found, called half-price. For me,
+          minimising AI meant using it as a tutor. After working out an answer on
+          my own, I would ask whether it was right and only take hints.
+        </p>
+        <p>
+          The site returns sales information for Coles and Woolworths. At least I
+          understood it, and I confirmed it by inspecting its packets. It was the
+          best I could do.
         </p>
         <p className="emphasis">
           The AI code was productive, but I never felt that I was growing.

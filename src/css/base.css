@@ -34,6 +34,12 @@ p {
   margin: 0;
 }
 
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .meta {
   font-family: "Geist", system-ui, sans-serif;
   font-weight: 400;

@@ -14,9 +14,10 @@ const TIMELINE = [
 export default function About({ h1Cls }) {
   return (
     <div className="about-page">
-      <h1 eyebrow="Professional Identity" h1Cls={h1Cls}>
-        About
-      </h1>
+      <header className="page-header">
+        <p className="meta page-header__eyebrow">Professional Identity</p>
+        <h1 className={h1Cls}>About</h1>
+      </header>
 
       <section className="action-section rise-animation" id="story">
         <div className="about-story__intro">
@@ -94,7 +95,7 @@ export default function About({ h1Cls }) {
           <p>
             The more I thought about it, however, the more I realised that the
             problem was larger than a lack of technical knowledge. If a small
-            oversight could create a security risk, then every system must
+            oversight could create a security risk, then every system may
             contain similar points of failure.
           </p>
         </div>
@@ -129,6 +130,43 @@ export default function About({ h1Cls }) {
             interested in what happens after deployment. My goal is not only to
             create useful systems, but also to ensure that they remain reliable,
             secure, and sustainable over time.
+          </p>
+          <p>
+            Recently, I keep hearing how difficult security has become for people
+            working in IT. The API key incident was one example. More recently,
+            Check Point Research reported on thousands of hacked WordPress sites
+            connected to a single operation, and The Hacker News reported that a
+            critical flaw in WP Rocket, a WordPress plugin used on more than 5.5
+            million sites, was being actively exploited.
+          </p>
+          <p>
+            These stories felt close to me because my latest assignment was
+            building a website with WordPress. It reminded me of what I learned
+            from BookChive: building something is only a small part of
+            maintaining it. Seeing how often that part goes wrong made me more
+            certain that I want to work in cybersecurity.
+          </p>
+          <p>
+            For now, I am looking for an internship in software or IT support,
+            and I am also thinking about building a networking portfolio.
+          </p>
+          <p className="meta">
+            Sources:{" "}
+            <a
+              href="https://research.checkpoint.com/2026/thousands-of-hacked-wordpress-sites-one-operation-unmasking-stopandprotect/"
+              target="_blank"
+              rel="noopener"
+            >
+              Check Point Research ↗
+            </a>
+            {" · "}
+            <a
+              href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+              target="_blank"
+              rel="noopener"
+            >
+              The Hacker News ↗
+            </a>
           </p>
         </div>
       </section>

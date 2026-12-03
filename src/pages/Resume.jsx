@@ -38,8 +38,9 @@ export default function Resume({ h1Cls }) {
             experience in software development, cloud deployment and system
             optimisation. Built and deployed web applications, implemented
             cloud-based data synchronisation, and improved application
-            performance. Seeking opportunities to develop skills in software
-            engineering, cloud infrastructure and IT systems.
+            performance. Seeking an internship to develop skills in software engineering,
+            cloud infrastructure and IT systems, with a goal of building a career in
+            cybersecurity.
           </p>
         </section>
 
@@ -70,7 +71,7 @@ export default function Resume({ h1Cls }) {
             <div>
               <p className="meta">In development</p>
               <h3 className="cv-entry__title">Cheap Chopsticks</h3>
-              <p>Supermarket specials-based Korean meal recommendation web app</p>
+              <p>Korean meal recommendation web app based on supermarket specials</p>
               <p className="meta cv-entry__stack">
                 Python, FastAPI, React, TypeScript, Supabase, Vercel
               </p>

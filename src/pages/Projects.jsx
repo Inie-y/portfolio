@@ -66,9 +66,10 @@ export default function Projects({ h1Cls }) {
   const g = useFocusGroup();
   return (
     <div className="projects-page">
-      <h1 eyebrow="Artefacts" h1Cls={h1Cls}>
-        Projects
-      </h1>
+      <header className="page-header">
+        <p className="meta page-header__eyebrow">Artefacts</p>
+        <h1 className={h1Cls}>Projects</h1>
+      </header>
       <div className="item-list project-list rise-animation">
         <article
           className={`item-list__item project-entry item-list__item${g.cls("book")}`}
