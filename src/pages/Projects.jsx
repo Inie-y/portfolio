@@ -1,3 +1,4 @@
+import Carousel from "../components/Carousel.jsx";
 import { useFocusGroup } from "../hooks.js";
 
 function BookChiveLogo() {
@@ -62,12 +63,22 @@ function ChopsticksLogo() {
   );
 }
 
+const BOOKCHIVE_SLIDES = [
+  ["app-library", "BookChive library: continue-reading card and a list of saved works with ratings and comments"],
+  ["app-thread", "BookChive thread reader showing a sample Apollo 11 transcript with a photo"],
+  ["app-book-highlights", "BookChive book page with a rating, a comment and two annotated highlights"],
+  ["app-notes", "BookChive notes view listing ratings and comments for each work"],
+].map(([name, alt]) => ({
+  src: `${import.meta.env.BASE_URL}images/works/bookchive/${name}.png`,
+  alt,
+}));
+
 export default function Projects({ h1Cls }) {
   const g = useFocusGroup();
   return (
     <div className="projects-page">
       <header className="page-header">
-        <p className="meta page-header__eyebrow">Artefacts</p>
+        <p className="meta">Artefacts</p>
         <h1 className={h1Cls}>Projects</h1>
       </header>
       <div className="item-list project-list rise-animation">
@@ -107,28 +118,7 @@ export default function Projects({ h1Cls }) {
               View on GitHub ↗
             </a>
           </div>
-          <img
-            className="screenshot-image"
-            src={`${import.meta.env.BASE_URL}images/works/bookchive/library_desktop.png`}
-            alt="BookChive desktop library: continue-reading card and a list of saved works with ratings and tags"
-          />
-          <div className="image-gallery">
-            <img
-              className="screenshot-image image-gallery__wide"
-              src={`${import.meta.env.BASE_URL}images/works/bookchive/reader_desktop.png`}
-              alt="BookChive desktop reader with a highlighted passage and page controls"
-            />
-            <img
-              className="screenshot-image"
-              src={`${import.meta.env.BASE_URL}images/works/bookchive/library_mobile.png`}
-              alt="BookChive mobile library view"
-            />
-            <img
-              className="screenshot-image"
-              src={`${import.meta.env.BASE_URL}images/works/bookchive/reader_mobile.png`}
-              alt="BookChive mobile reader view"
-            />
-          </div>
+          <Carousel label="BookChive screenshots" slides={BOOKCHIVE_SLIDES} />
         </article>
 
         <article

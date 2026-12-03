@@ -15,7 +15,7 @@ export default function About({ h1Cls }) {
   return (
     <div className="about-page">
       <header className="page-header">
-        <p className="meta page-header__eyebrow">Professional Identity</p>
+        <p className="meta">Professional Identity</p>
         <h1 className={h1Cls}>About</h1>
       </header>
 
@@ -40,6 +40,21 @@ export default function About({ h1Cls }) {
             <strong className="keyword-highlight">짜다</strong> — for both writing code and
             writing a screenplay. That’s not a coincidence for me.
           </p>
+          <a
+            className="card link-card"
+            href="https://en.wiktionary.org/wiki/%EC%A7%9C%EB%8B%A4"
+            target="_blank"
+            rel="noopener"
+          >
+            <span className="card__title">
+              짜다 <span className="muted">(jjada) · verb</span>
+            </span>
+            <span className="link-card__text">
+              To make, assemble or piece together; to plan or lay out; to form or
+              organize; to knit or weave; to plot.
+            </span>
+            <span className="meta">en.wiktionary.org ↗</span>
+          </a>
           <p>
             I graduated from a performing arts college in Korea with a major in
             Playwriting, and now I’m studying IT at UniSQ, majoring in Network
@@ -172,7 +187,7 @@ export default function About({ h1Cls }) {
       </section>
 
       <section className="rise-animation">
-        <h2 className="meta section-heading">
+        <h2 className="meta">
           Timeline
         </h2>
         <dl className="timeline">

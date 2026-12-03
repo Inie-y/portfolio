@@ -19,11 +19,7 @@ export const THEMES = {
     fg: "#222222",
     muted: "#717171",
     line: "rgba(34,34,34,.12)",
-    line2: "rgba(34,34,34,.3)",
-    blurred: "#C9C9C9",
-    veil: "rgba(250,250,248,.86)",
     codebg: "#EFEFEC",
-    codeline: "#A3A3A0",
     codekey: "#5C6178",
   },
   dim: {
@@ -31,11 +27,7 @@ export const THEMES = {
     fg: "#D9D7D1",
     muted: "#9C9A94",
     line: "rgba(217,215,209,.14)",
-    line2: "rgba(217,215,209,.3)",
-    blurred: "#55555A",
-    veil: "rgba(28,29,31,.86)",
     codebg: "#26272A",
-    codeline: "#5E5E63",
     codekey: "#AEB3CC",
   },
 };

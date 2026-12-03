@@ -56,46 +56,23 @@
 }
 
 .resource-download {
-  all: unset;
-  cursor: pointer;
-  display: inline-flex;
   align-items: center;
-  gap: 14px;
   align-self: flex-start;
+  gap: 10px;
   margin-top: 8px;
-  padding: 10px 16px 10px 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  transition: border-color 0.3s;
-}
-
-.resource-download:hover {
-  border-color: var(--fg);
-}
-
-.resource-download:focus-visible {
-  outline: 2px solid var(--fg);
-  outline-offset: 4px;
+  padding-left: 4px;
 }
 
 .resource-download__thumbnail {
-  width: 56px;
+  width: 40px;
   height: auto;
   display: block;
-  border-radius: 4px;
   box-shadow: 0 0 0 1px var(--line);
 }
 
 .resource-download__text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  text-align: left;
-}
-
-.resource-download__label {
-  font-weight: 500;
-  font-size: 15px;
 }
 
 .cv-entry__summary {
@@ -128,4 +105,17 @@
   margin: 8px 0 0;
   padding-left: 18px;
   line-height: 1.7;
+}
+
+@media (min-width: 721px) {
+  .resume-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .resource-download {
+    align-self: center;
+    margin-top: 0;
+  }
 }

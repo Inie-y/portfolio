@@ -98,17 +98,9 @@ export default function App({ theme = "auto" }) {
     "--fg": t.fg,
     "--muted": t.muted,
     "--line": t.line,
-    "--line2": t.line2,
-    "--blurred": t.blurred,
-    "--veil": t.veil,
     "--codebg": t.codebg,
-    "--codeline": t.codeline,
     "--codekey": t.codekey,
     "--blur": "0px",
-    "--m": 0,
-    "--tx": "0px",
-    "--ty": "0px",
-    "--sc": 1,
   };
 
   return (

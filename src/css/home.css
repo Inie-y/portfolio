@@ -121,10 +121,31 @@ main h1 {
     filter 0.6s ease;
 }
 
+/* home fits one screen (footer included) so the background is not zoomed */
+.hero-section__background ~ .page-container {
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 24px;
+}
+
+.hero-section__background ~ .page-container .page-transition,
+.hero-section__background ~ .page-container .page-transition > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.hero-section__background ~ .page-container .site-footer {
+  margin-top: 0;
+}
+
 .hero-section {
   display: flex;
+  flex: 1;
   align-items: flex-end;
-  min-height: calc(100vh - 92px - 96px);
   padding: 32px 0;
 }
 
@@ -195,5 +216,13 @@ main h1 {
 
   .tagline {
     font-size: 17px;
+  }
+}
+
+/* wide screens: fit the whole drawing so the street lamp is not cut off */
+@media (min-aspect-ratio: 8/5) {
+  .hero-section__graphic {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
   }
 }

@@ -12,7 +12,7 @@ export default function Resume({ h1Cls }) {
           Resume
         </h1>
         <button
-          className="resource-download"
+          className="card resource-download"
           onClick={download}
           aria-label="Download résumé as PDF"
         >
@@ -22,7 +22,7 @@ export default function Resume({ h1Cls }) {
             className="resource-download__thumbnail"
           />
           <span className="resource-download__text">
-            <span className="resource-download__label">
+            <span className="card__title">
               Download résumé ↓
             </span>
             <span className="meta">PDF · 1 page</span>
@@ -32,7 +32,7 @@ export default function Resume({ h1Cls }) {
 
       <div className="rise-animation resume-sheet">
         <section className="cv-entry">
-          <h2 className="meta section-heading">Summary</h2>
+          <h2 className="meta">Summary</h2>
           <p className="cv-entry__summary">
             IT student majoring in Network &amp; Cybersecurity with practical
             experience in software development, cloud deployment and system
@@ -45,7 +45,7 @@ export default function Resume({ h1Cls }) {
         </section>
 
         <section className="cv-entry">
-          <h2 className="meta section-heading">Projects</h2>
+          <h2 className="meta">Projects</h2>
           <div className="cv-entry__list">
             <div>
               <h3 className="cv-entry__title">BookChive</h3>
@@ -90,7 +90,7 @@ export default function Resume({ h1Cls }) {
         </section>
 
         <section className="cv-entry">
-          <h2 className="meta section-heading">Skills</h2>
+          <h2 className="meta">Skills</h2>
           <dl className="key-value-list">
             <dt className="muted">Programming</dt>
             <dd>Python, JavaScript, SQL</dd>
@@ -112,7 +112,7 @@ export default function Resume({ h1Cls }) {
         </section>
 
         <section className="cv-entry">
-          <h2 className="meta section-heading">Experience</h2>
+          <h2 className="meta">Experience</h2>
           <div className="two-column-row">
             <div>
               <h3 className="cv-entry__title">Team Member</h3>
@@ -127,7 +127,7 @@ export default function Resume({ h1Cls }) {
         </section>
 
         <section className="cv-entry">
-          <h2 className="meta section-heading">Education</h2>
+          <h2 className="meta">Education</h2>
           <div className="cv-entry__list">
             <div className="two-column-row">
               <div>

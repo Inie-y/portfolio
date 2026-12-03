@@ -75,27 +75,32 @@
   background: #fff;
 }
 
-.image-gallery {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
+.carousel {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.image-gallery__wide {
-  grid-column: 1 / -1;
+.carousel .screenshot-image {
+  aspect-ratio: 64 / 43;
+  object-fit: contain;
+}
+
+.carousel__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.carousel .carousel__button {
+  justify-content: center;
+  min-width: 44px;
+  text-decoration: none;
 }
 
 @media (min-width: 721px) {
-  .image-gallery {
-    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .image-gallery__wide {
-    grid-column: auto;
-  }
-
   .project-entry__title {
     font-size: clamp(28px, 2.6vw, 36px);
   }

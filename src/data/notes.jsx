@@ -1,3 +1,20 @@
+import {
+  FlowDiagram,
+  LineChart,
+  NoteTable,
+  TextDiagram,
+} from "../components/NoteVisuals.jsx";
+
+const SYNC_DIAGRAM = `PC (source of truth: raw/)
+ ├─ Flask server
+ └─ sync-watch ──pull/push (1 min)──┐
+                                    ▼
+                          Cloudflare Worker
+                           ├─ D1: book index, annotations, edits, command queue
+                           └─ R2: book-body cache
+                                    ▲
+                              Mobile PWA`;
+
 // Notes (reflections). The list is sorted by date, newest first.
 const entries = [
   {
@@ -76,55 +93,12 @@ const entries = [
           As a result, I divided the system into tasks that could be performed
           while the PC was offline and tasks that required the PC to be running.
         </p>
-        <figure className="code-block">
-          <figcaption className="code-block__header">
-            <span>sync-architecture.txt</span>
-            <span>BookChive</span>
-          </figcaption>
-          <div
-            className="code-diagram"
-            role="img"
-            aria-label="Architecture: the PC holds the source of truth in raw/ and runs the Flask server and sync-watch, which pulls and pushes every minute to a Cloudflare Worker. The Worker uses D1 for the book index, annotations, edits and command queue, and R2 for a book-body cache. The mobile PWA talks to the Worker."
-          >
-            <div>
-              <span className="code-diagram__name">PC</span>&nbsp;(source of truth:{" "}
-              <span className="code-diagram__keyword">raw/</span>)
-            </div>
-            <div>
-              <span className="code-diagram__comment">&nbsp;├─ </span>
-              <span className="code-diagram__name">Flask server</span>
-            </div>
-            <div>
-              <span className="code-diagram__comment">&nbsp;└─ </span>
-              <span className="code-diagram__name">sync-watch</span>
-              <span className="code-diagram__comment">&nbsp;──</span>pull/push (
-              <span className="code-diagram__keyword">1 min</span>)<span className="code-diagram__comment">──┐</span>
-            </div>
-            <div>
-              <span className="code-diagram__comment">{nbsp(36)}▼</span>
-            </div>
-            <div>
-              {nbsp(26)}
-              <span className="code-diagram__name">Cloudflare Worker</span>
-            </div>
-            <div>
-              <span className="code-diagram__comment">{nbsp(27)}├─ </span>
-              <span className="code-diagram__keyword">D1</span>: book index, annotations, edits,
-              command queue
-            </div>
-            <div>
-              <span className="code-diagram__comment">{nbsp(27)}└─ </span>
-              <span className="code-diagram__keyword">R2</span>: book-body cache
-            </div>
-            <div>
-              <span className="code-diagram__comment">{nbsp(36)}▲</span>
-            </div>
-            <div>
-              {nbsp(30)}
-              <span className="code-diagram__name">Mobile PWA</span>
-            </div>
-          </div>
-        </figure>
+        <TextDiagram
+          title="sync-architecture.txt"
+          subtitle="BookChive"
+          label="Architecture: the PC holds the source of truth in raw/ and runs the Flask server and sync-watch, which pulls and pushes every minute to a Cloudflare Worker. The Worker uses D1 for the book index, annotations, edits and command queue, and R2 for a book-body cache. The mobile PWA talks to the Worker."
+          text={SYNC_DIAGRAM}
+        />
         <p>
           Reading progress, bookmarks, and highlights are stored in D1. When the
           PC is running, only changed data is synchronised and merged every
@@ -225,6 +199,18 @@ const entries = [
           performance, must be considered during the design stage rather than as
           an afterthought.
         </p>
+        <NoteTable
+          title="Performance improvements"
+          subtitle="Measured at different points in the project"
+          caption="Later update: includes measurements taken after this note was written."
+          columns={["Operation", "Before", "After"]}
+          rows={[
+            ["API cold start (June)", "1,755 ms", "319 ms"],
+            ["Series grouping (July)", "16.2 s", "1.5 s"],
+            ["New search query (November)", "1.7 s", "0.25 s"],
+            ["Phone: first card, no cache vs. cached (November)", "34.6 s", "3.7 s"],
+          ]}
+        />
         <p>
           Looking back, BookChive started as a small Python script consisting of
           around twenty lines of code. Today, it has evolved into a much more
@@ -233,6 +219,35 @@ const entries = [
           understand why the lecturer repeatedly emphasised the importance of
           defining core requirements before development begins.
         </p>
+        <LineChart
+          title="Lines of code, May to December 2026"
+          subtitle="Python, TypeScript/JavaScript, Java and CSS files, tests included, build output excluded"
+          caption="Later update: data up to December 2026. The chart starts in May, after the early stage of the small script."
+          label="Line chart of lines of code from May to December 2026: 20,610 rising to a peak of 154,934 in November, then 108,627 in December."
+          ticks={[0, 50000, 100000, 150000]}
+          months={[["Jun", 31], ["Jul", 61], ["Aug", 92], ["Sep", 123], ["Oct", 153], ["Nov", 184], ["Dec", 214]]}
+          points={[
+            { day: 18, lines: 20610, label: "20,610" },
+            { day: 31, lines: 40300 },
+            { day: 61, lines: 77200 },
+            { day: 92, lines: 99500 },
+            { day: 123, lines: 131200 },
+            { day: 153, lines: 142300 },
+            { day: 184, lines: 154934, label: "154,934" },
+            { day: 217, lines: 108627, label: "108,627", below: true },
+          ]}
+        />
+        <FlowDiagram
+          title="BookChive today"
+          subtitle="Simplified data flow"
+          steps={[
+            ["Browser extension", "captures the page"],
+            ["Local API", "Python / Flask"],
+            ["Files + database", "on the PC"],
+            ["Cloudflare", "Worker, D1, R2"],
+            ["Phone", "web app"],
+          ]}
+        />
         <p>
           More importantly, requirements are not simply a list of features.
           Non-functional requirements, including scalability, performance,
@@ -290,6 +305,31 @@ const entries = [
           a feature cannot guarantee sufficient accuracy, allowing users to make
           the final decision is often a safer design choice.
         </p>
+        <NoteTable
+          title="Who makes the decision?"
+          columns={["", "Automatic merge", "Merge suggestion"]}
+          rows={[
+            ["Who decides", "The system", "The user"],
+            ["A wrong match", "Changes the data", "Can be left unmerged"],
+          ]}
+        />
+        <NoteImage
+          src="images/notes/2026-07-28/3-app-merge-suggestion.png"
+          alt="BookChive Series Suggestions page offering to merge three parts of The Time Machine, with Merge and Separate buttons."
+        />
+        <NoteTable
+          title="From automatic merging to suggestions"
+          subtitle="2026"
+          caption="Later update: changes up to 22 September 2026."
+          columns={["Date", "Change"]}
+          rows={[
+            ["10 Jun", "Merge suggestions introduced (“notify, not auto-merge”)"],
+            ["10 Jul", "Write-time auto-merge removed"],
+            ["27 Aug", "Unreviewed command-line merge path deleted; audit script for unrecovered merges added"],
+            ["6 Sep", "Old physical merge logic and fuzzy suggestions deleted; merge tab redesigned"],
+            ["22 Sep", "Detection and splitting of broken merged series added"],
+          ]}
+        />
         <p>
           Looking back, this experience also taught me the importance of backups
           and version control. When developing a feature that modifies user
@@ -314,6 +354,10 @@ const entries = [
           It started with a simple idea: extending a Chrome extension that
           bypassed right-click restrictions simply because I could.
         </p>
+        <NoteImage
+          src="images/notes/2026-12-01/1-code-unblock.png"
+          alt="Excerpt from the browser extension script that restores text selection and right-click by overriding user-select styles and blocking page event handlers."
+        />
         <p>
           As the project grew, I experimented with various crawling techniques,
           including cURL requests, DOM parsing, and Selenium automation.
@@ -322,6 +366,15 @@ const entries = [
           somehow. The original goal was straightforward: support as many
           publicly accessible URLs as possible.
         </p>
+        <NoteTable
+          title="Different sites, different approaches"
+          columns={["Page type", "Approach"]}
+          rows={[
+            ["Server-rendered page", "Single HTTP request + HTML parsing"],
+            ["Script-rendered page", "Selenium browser automation"],
+            ["Login-only page", "DOM read from the user’s own logged-in tab"],
+          ]}
+        />
         <p>
           What surprised me was how accessible most web content actually was.
           Although websites employed different forms of protection, I found that
@@ -341,6 +394,18 @@ const entries = [
           complex, and there was nothing inherently malicious about it. Still,
           public software rarely remains limited to its original purpose.
         </p>
+        <NoteTable
+          title="Capability is not permission"
+          subtitle="What was kept private when the project was prepared for publishing"
+          columns={["", "Private repository", "Public copy"]}
+          rows={[
+            ["Site crawlers", "Included", "Removed"],
+            ["Browser extension", "Included", "Removed"],
+            ["Selenium login layer", "Included", "Removed"],
+            ["Git history", "Full", "One commit per export"],
+            ["Pre-publish check", "–", "Leak scan for secrets, user names and local paths"],
+          ]}
+        />
         <p>
           The more websites the project supported, the less interested I became
           in whether something could be collected and the more interested I
@@ -446,7 +511,14 @@ export const NOTES = [...entries].sort((a, b) => b.date.localeCompare(a.date));
 
 export const TAGS = [...new Set(NOTES.flatMap((n) => n.tags))];
 
-// a run of non-breaking spaces, used to indent the ASCII diagram
-function nbsp(n) {
-  return " ".repeat(n);
+// a full-width article image; click to open it at full size
+function NoteImage({ src, alt }) {
+  const url = import.meta.env.BASE_URL + src;
+  return (
+    <figure className="note-figure">
+      <a href={url} target="_blank" rel="noopener">
+        <img className="screenshot-image" src={url} alt={alt} loading="lazy" />
+      </a>
+    </figure>
+  );
 }

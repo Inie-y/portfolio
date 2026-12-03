@@ -50,12 +50,20 @@
 }
 
 .keyword-highlight {
-  font-family: system-ui, sans-serif;
-  font-weight: 800;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-weight: 700;
   color: var(--fg);
-  padding: 0 0.08em;
-  background: linear-gradient(transparent 62%, rgba(165, 169, 189, 0.45) 62%);
   white-space: nowrap;
+}
+
+.link-card {
+  flex-direction: column;
+  margin: 0 0 1.15em;
+}
+
+.link-card__text {
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .timeline {
