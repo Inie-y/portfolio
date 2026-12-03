@@ -30,7 +30,7 @@ function useSystemDark() {
 
 const email = "inie.yoon86@gmail.com";
 
-export default function App({ theme = "light" }) {
+export default function App({ theme = "auto" }) {
   // view: 'home' | 'identity' | 'resume' | 'artefacts' | 'reflections' | 'contact'
   const [nav, setNav] = useState({ view: "home", post: null });
   const [leaving, setLeaving] = useState(false);
@@ -107,23 +107,23 @@ export default function App({ theme = "light" }) {
   return (
     <div className="root" style={rootStyle}>
       {view === "home" && (
-        <figure className="hbg">
+        <figure className="hero-section__background">
           <div
-            className="hdots"
+            className="hero-section__graphic"
             role="img"
             aria-label="N Seoul Tower on Namsan, seen from the street, drawn in dots"
           />
-          <figcaption className="hcap">Namsan, Seoul</figcaption>
+          <figcaption className="hero-section__caption">Namsan, Seoul</figcaption>
         </figure>
       )}
       {view === "contact" && (
-        <figure className="cbg">
+        <figure className="contact-section__background">
           <div
-            className="cdots"
+            className="contact-section__graphic"
             role="img"
             aria-label="Camels walking along the beach at sunset in Broome, drawn in dots"
           />
-          <figcaption className="hcap">Broome, WA</figcaption>
+          <figcaption className="contact-section__caption">Broome, WA</figcaption>
         </figure>
       )}
 

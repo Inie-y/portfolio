@@ -15,16 +15,18 @@ export default function Home({ onOpen }) {
           padding: "32px 0",
         }}
       >
-        <div className="hpanel">
-          <p className="meta fade">IT · Network &amp; Cybersecurity · UniSQ</p>
+        <div className="hero-section__content">
+          <p className="meta fade-effect">IT · Network &amp; Cybersecurity · UniSQ</p>
           <nav
             aria-label="Explore"
             style={{ display: "flex", flexDirection: "column", gap: "10px" }}
           >
-            {SECTIONS.map(({ id, label }) => (
+            {SECTIONS.map(({ id, label }) => {
+              const state = g.cls(id);
+              return (
               <div key={id}>
                 <button
-                  className={"k " + g.cls(id)}
+                  className={`hero-nav__link${state}`}
                   data-move={id}
                   style={kStyle}
                   {...g.pointer(id)}
@@ -34,10 +36,11 @@ export default function Home({ onOpen }) {
                   {label}
                 </button>
               </div>
-            ))}
+              );
+            })}
           </nav>
           <p
-            className="fade htag"
+            className="fade-effect tagline"
             style={{
               lineHeight: 1.5,
               color: "var(--muted)",

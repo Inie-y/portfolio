@@ -25,10 +25,10 @@ export default function About({ h1Cls }) {
         About
       </h1>
 
-      <section className="act rise" id="story">
+      <section className="action-section rise-animation" id="story">
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-          <p className="actn">Prologue</p>
-          <div className="dotbg">
+          <p className="action-section__title">Prologue</p>
+          <div className="dot-pattern">
             <img
               src="/images/identity/photo.jpg"
               alt="Sangin Yoon smiling and holding up a pair of chopsticks"
@@ -44,7 +44,7 @@ export default function About({ h1Cls }) {
         <div className="prose">
           <p>
             In Korea, we use the same word — ‘jjada’{" "}
-            <strong className="kr">짜다</strong> — for both writing code and
+            <strong className="keyword-highlight">짜다</strong> — for both writing code and
             writing a screenplay. That’s not a coincidence for me.
           </p>
           <p>
@@ -70,9 +70,9 @@ export default function About({ h1Cls }) {
         </div>
       </section>
 
-      <section className="act rise">
+      <section className="action-section rise-animation">
         <div>
-          <p className="actn">Act I</p>
+          <p className="action-section__title">Act I</p>
           <p className="meta">Creating</p>
         </div>
         <div className="prose">
@@ -86,9 +86,9 @@ export default function About({ h1Cls }) {
         </div>
       </section>
 
-      <section className="act rise">
+      <section className="action-section rise-animation">
         <div>
-          <p className="actn">Act II</p>
+          <p className="action-section__title">Act II</p>
           <p className="meta">The incident</p>
         </div>
         <div className="prose">
@@ -108,9 +108,9 @@ export default function About({ h1Cls }) {
         </div>
       </section>
 
-      <section className="act rise">
+      <section className="action-section rise-animation">
         <div>
-          <p className="actn">Act III</p>
+          <p className="action-section__title">Act III</p>
           <p className="meta">Maintaining</p>
         </div>
         <div className="prose">
@@ -141,7 +141,7 @@ export default function About({ h1Cls }) {
         </div>
       </section>
 
-      <section className="rise">
+      <section className="rise-animation">
         <h2 className="meta section-heading">
           Timeline
         </h2>
@@ -149,7 +149,7 @@ export default function About({ h1Cls }) {
           {TIMELINE.map(([year, text], i) => (
             <div
               key={i}
-              className="row2"
+              className="two-column-row"
               style={{
                 padding: "14px 0",
                 borderTop: "1px solid var(--line)",

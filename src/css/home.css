@@ -5,10 +5,11 @@
   transition: none !important;
   animation: none !important;
 }
-.k,
-.k.is-dim,
-.k.is-focus,
-.k.is-go {
+
+.hero-nav__link,
+.hero-nav__link--dimmed,
+.hero-nav__link--focused,
+.hero-nav__link--active {
   color: var(--fg);
   filter: none;
   opacity: 1;
@@ -18,48 +19,57 @@
   text-underline-offset: 8px;
   text-decoration-thickness: 2px;
 }
-.k:hover {
+
+.hero-nav__link:hover {
   text-decoration-color: currentColor;
 }
-.list .fx.is-dim,
-.fx {
+
+.item-list .item-list__item--dimmed,
+.item-list__item {
   filter: none;
   opacity: 1;
 }
-.stage.is-leaving,
-.root.is-fly .fade {
+
+.page-transition--leaving,
+.app-root--animating .fade-effect {
   opacity: 1 !important;
   filter: none !important;
 }
-.jjk {
+
+.tooltip-content {
   filter: none;
 }
-.pf .pf-b,
-.pf.show-b .pf-a {
+
+.project-card .project-card__image--back,
+.project-card--show-back .project-card__image--front {
   filter: none;
 }
-.tz-word,
-.tz-def {
+
+.teaser-item__word,
+.teaser-item__definition {
   filter: none;
   opacity: 1;
 }
-.dmoon,
-.dmoon.on,
-.dshore,
-.dshore.on {
+
+.moon-graphic--dark,
+.moon-graphic--dark.moon-graphic--visible,
+.shore-graphic,
+.shore-graphic.shore-graphic--visible {
   opacity: 0.85;
 }
-.hbg {
+
+.hero-section__background {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 100vh;
+  bottom: 0;
   margin: 0;
   z-index: 0;
   overflow: hidden;
 }
-.hdots {
+
+.hero-section__graphic {
   position: absolute;
   inset: 0;
   background: var(--fg);
@@ -67,7 +77,8 @@
   mask: url(/images/home/bg_namsan_base.png) 68% 100% / cover no-repeat;
   opacity: 0.7;
 }
-.hcap {
+
+.hero-section__caption {
   position: absolute;
   right: clamp(20px, 5vw, 64px);
   bottom: 16px;
@@ -77,7 +88,8 @@
   background: var(--bg);
   padding: 2px 8px;
 }
-.hpanel {
+
+.hero-section__content {
   width: auto;
   max-width: 100%;
   background: var(--bg);
@@ -90,15 +102,18 @@ header[data-top] .navbtn {
   background: var(--bg);
   padding: 0 10px;
 }
-.ct {
+
+.contact-section {
   position: relative;
   z-index: 1;
 }
-.dotbg {
+
+.dot-pattern {
   position: relative;
   padding: 0 14px 14px 0;
 }
-.dotbg::before {
+
+.dot-pattern::before {
   content: "";
   position: absolute;
   left: 14px;
@@ -109,15 +124,18 @@ header[data-top] .navbtn {
   background-size: 6px 6px;
   opacity: 0.55;
 }
-.dotbg img {
+
+.dot-pattern img {
   position: relative;
 }
-.flinks {
+
+.footer-links {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 24px;
 }
-.flinks a {
+
+.footer-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -125,17 +143,19 @@ header[data-top] .navbtn {
   text-decoration: none;
   font-size: 13px;
 }
-.flinks a:hover,
-.flinks a:focus-visible {
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.flinks a:focus-visible {
+
+.footer-links a:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
 }
 /* one-time blur → focus when a page opens: headings only, no hover */
-@keyframes v6in {
+@keyframes heading-fade-in {
   from {
     filter: blur(6px);
     opacity: 0;
@@ -145,29 +165,36 @@ header[data-top] .navbtn {
     opacity: 1;
   }
 }
-.hpanel .k,
+
+.hero-section__content .hero-nav__link,
 main h1 {
-  animation: v6in 0.35s ease-out both !important;
+  animation: heading-fade-in 0.35s ease-out both !important;
 }
-.hpanel div:nth-child(2) .k {
+
+.hero-section__content div:nth-child(2) .hero-nav__link {
   animation-delay: 0.04s !important;
 }
-.hpanel div:nth-child(3) .k {
+
+.hero-section__content div:nth-child(3) .hero-nav__link {
   animation-delay: 0.08s !important;
 }
-.hpanel div:nth-child(4) .k {
+
+.hero-section__content div:nth-child(4) .hero-nav__link {
   animation-delay: 0.12s !important;
 }
-.hpanel div:nth-child(5) .k {
+
+.hero-section__content div:nth-child(5) .hero-nav__link {
   animation-delay: 0.16s !important;
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .hpanel .k,
+  .hero-section__content .hero-nav__link,
   main h1 {
     animation: none !important;
   }
 }
-.dmoon {
+
+.moon-graphic--dark {
   width: 300px;
   height: 750px;
   margin-top: -56px;

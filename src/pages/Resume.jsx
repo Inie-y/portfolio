@@ -21,7 +21,7 @@ export default function Resume({ h1Cls }) {
           Resume
         </h1>
         <button
-          className="rsdl"
+          className="resource-download"
           onClick={download}
           aria-label="Download résumé as PDF"
         >
@@ -52,8 +52,8 @@ export default function Resume({ h1Cls }) {
         </button>
       </div>
 
-      <div className="rise" style={{ borderBottom: "1px solid var(--line)" }}>
-        <section className="cv">
+      <div className="rise-animation" style={{ borderBottom: "1px solid var(--line)" }}>
+        <section className="cv-entry">
           <h2 className="meta section-heading">Summary</h2>
           <p style={{ fontSize: "18px", lineHeight: 1.7, maxWidth: "60ch" }}>
             IT student majoring in Network &amp; Cybersecurity with practical
@@ -65,12 +65,12 @@ export default function Resume({ h1Cls }) {
           </p>
         </section>
 
-        <section className="cv">
+        <section className="cv-entry">
           <h2 className="meta section-heading">Education</h2>
           <div
             style={{ display: "flex", flexDirection: "column", gap: "22px" }}
           >
-            <div className="row2">
+            <div className="two-column-row">
               <div>
                 <h3 style={h3Style}>Bachelor of Information Technology</h3>
                 <p>UniSQ (University of Southern Queensland)</p>
@@ -80,7 +80,7 @@ export default function Resume({ h1Cls }) {
               </div>
               <span className="meta">Expected 2028</span>
             </div>
-            <div className="row2">
+            <div className="two-column-row">
               <div>
                 <h3 style={h3Style}>Associate of Arts in Playwriting</h3>
                 <p>Baekseok Arts University, South Korea</p>
@@ -90,9 +90,9 @@ export default function Resume({ h1Cls }) {
           </div>
         </section>
 
-        <section className="cv">
+        <section className="cv-entry">
           <h2 className="meta section-heading">Experience</h2>
-          <div className="row2">
+          <div className="two-column-row">
             <div>
               <h3 style={h3Style}>Team Member</h3>
               <p>Coles Supermarkets, Buderim QLD</p>
@@ -105,9 +105,9 @@ export default function Resume({ h1Cls }) {
           </div>
         </section>
 
-        <section className="cv">
+        <section className="cv-entry">
           <h2 className="meta section-heading">Technical Skills</h2>
-          <dl className="kv">
+          <dl className="key-value-list">
             <dt className="muted">Programming</dt>
             <dd style={{ margin: 0 }}>Python, JavaScript, SQL</dd>
             <dt className="muted">Web</dt>
@@ -121,20 +121,20 @@ export default function Resume({ h1Cls }) {
           </dl>
         </section>
 
-        <section className="cv">
+        <section className="cv-entry">
           <h2 className="meta section-heading">Additional Skills</h2>
           <p>
             UI/UX Design · Creative Problem Solving · Storytelling ·
             Cross-Cultural Communication
           </p>
         </section>
-        <section className="cv">
+        <section className="cv-entry">
           <h2 className="meta section-heading">Certifications</h2>
           <p>
             CCNA <span className="muted">(in progress)</span>
           </p>
         </section>
-        <section className="cv">
+        <section className="cv-entry">
           <h2 className="meta section-heading">Languages</h2>
           <p>Korean, English</p>
         </section>

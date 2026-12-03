@@ -21,7 +21,7 @@ export default function Contact({ h1Cls }) {
   const g = useFocusGroup();
 
   return (
-    <div className="ct">
+    <div className="contact-section">
       <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
         <h1
           className={h1Cls}
@@ -29,7 +29,7 @@ export default function Contact({ h1Cls }) {
           Contact
         </h1>
         <ul
-          className="list rise"
+          className="item-list rise-animation"
           style={{
             margin: 0,
             padding: 0,
@@ -37,10 +37,12 @@ export default function Contact({ h1Cls }) {
             borderBottom: "1px solid var(--line)",
           }}
         >
-          {LINKS.map(({ id, label, href, external }) => (
+          {LINKS.map(({ id, label, href, external }) => {
+            const state = g.cls(id);
+            return (
             <li
               key={id}
-              className={"fx " + g.cls(id)}
+              className={`item-list__item${state}`}
               {...g.pointer(id)}
               style={{ padding: "22px 0", borderTop: "1px solid var(--line)" }}
             >
@@ -59,11 +61,12 @@ export default function Contact({ h1Cls }) {
                 </span>
               )}
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
       <div
-        className={"dmoon " + (g.cur ? "on" : "")}
+        className={"moon-graphic--dark " + (g.cur ? "moon-graphic--visible" : "")}
         role="img"
         aria-label="The full moon over Roebuck Bay, Broome, with its staircase reflection, drawn in dots"
       />

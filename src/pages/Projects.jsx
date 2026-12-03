@@ -103,11 +103,11 @@ export default function Projects({ h1Cls }) {
         Projects
       </h1>
       <div
-        className="list rise"
+        className="item-list rise-animation"
         style={{ display: "flex", flexDirection: "column" }}
       >
         <article
-          className={"fx " + g.cls("book")}
+          className={`item-list__item${g.cls("book")}`}
           {...g.pointer("book")}
           style={articleBase}
         >
@@ -144,23 +144,23 @@ export default function Projects({ h1Cls }) {
             </a>
           </div>
           <img
-            className="shot"
+            className="screenshot-image"
             src="/images/works/bookchive/library_desktop.png"
             alt="BookChive desktop library: continue-reading card and a list of saved works with ratings and tags"
           />
-          <div className="gallery">
+          <div className="image-gallery">
             <img
-              className="shot wide"
+              className="screenshot-image image-gallery__wide"
               src="/images/works/bookchive/reader_desktop.png"
               alt="BookChive desktop reader with a highlighted passage and page controls"
             />
             <img
-              className="shot"
+              className="screenshot-image"
               src="/images/works/bookchive/library_mobile.png"
               alt="BookChive mobile library view"
             />
             <img
-              className="shot"
+              className="screenshot-image"
               src="/images/works/bookchive/reader_mobile.png"
               alt="BookChive mobile reader view"
             />
@@ -168,7 +168,7 @@ export default function Projects({ h1Cls }) {
         </article>
 
         <article
-          className={"fx " + g.cls("chop")}
+          className={`item-list__item${g.cls("chop")}`}
           {...g.pointer("chop")}
           style={{ ...articleBase, borderBottom: "1px solid var(--line)" }}
         >

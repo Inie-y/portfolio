@@ -5,7 +5,7 @@ export const isMouse = (e) => !e || !e.pointerType || e.pointerType === "mouse";
 
 /**
  * "One item in focus, the rest dimmed" for a group of hoverable items.
- *   cls(key)      -> '' | 'is-focus' | 'is-dim'
+ *   cls(key)      -> '' | '--focused' | '--dimmed'
  *   pointer(key)  -> { onPointerEnter, onPointerLeave }
  *   focus(key)    -> { onFocus, onBlur }  (keyboard focus; `visibleOnly` ignores mouse-click focus)
  */
@@ -15,7 +15,7 @@ export function useFocusGroup({ visibleOnly = false } = {}) {
   return {
     cur,
     set: setCur,
-    cls: (key) => (cur ? (cur === key ? "is-focus" : "is-dim") : ""),
+    cls: (key) => (cur ? (cur === key ? "--focused" : "--dimmed") : ""),
     pointer: (key) => ({
       onPointerEnter: (e) => {
         if (isMouse(e)) setCur(key);

@@ -26,9 +26,9 @@ export function NotesList({ h1Cls, tag, onTag, onOpen }) {
         Notes
       </h1>
 
-      <nav aria-label="Filter by tag" className="tagbar rise">
+      <nav aria-label="Filter by tag" className="tag-list rise-animation">
         <button
-          className={"tagb " + (tag === "all" ? "a" : "")}
+          className={"tag-list__item " + (tag === "all" ? "tag-list__item--active" : "")}
           onClick={() => onTag("all")}
         >
           All<sup>{NOTES.length}</sup>
@@ -36,7 +36,7 @@ export function NotesList({ h1Cls, tag, onTag, onOpen }) {
         {TAGS.map((t) => (
           <button
             key={t}
-            className={"tagb " + (tag === t ? "a" : "")}
+            className={"tag-list__item " + (tag === t ? "tag-list__item--active" : "")}
             onClick={() => onTag(t)}
           >
             #{t}
@@ -46,15 +46,16 @@ export function NotesList({ h1Cls, tag, onTag, onOpen }) {
       </nav>
 
       <div
-        className="list rise"
+        className="item-list rise-animation"
         style={{ borderBottom: "1px solid var(--line)" }}
       >
         {NOTES.map((n) => {
           const hidden = tag !== "all" && !n.tags.includes(tag);
+          const state = g.cls(n.id);
           return (
             <button
               key={n.id}
-              className={"ix fx " + g.cls(n.id) + " " + (hidden ? "off" : "")}
+              className={`index-item item-list__item${state}${hidden ? " item-list__item--hidden" : ""}`}
               {...g.pointer(n.id)}
               onFocus={g.focus(n.id).onFocus}
               onClick={() => (g.cur === n.id ? onOpen(n.id) : g.set(n.id))}
@@ -99,17 +100,17 @@ export function NotePost({ note, onBack, onPrev, onNext }) {
         >
           <p className="meta">
             {note.date} ·{" "}
-            <span className="tags">
+            <span className="tag-list__label">
               {note.tags.map((t) => "#" + t).join(" ")}
             </span>
           </p>
           <h1
-            className="rise"
+            className="rise-animation"
           >
             {note.title}
           </h1>
         </header>
-        <div className="prose rise">{note.body}</div>
+        <div className="prose rise-animation">{note.body}</div>
       </div>
 
       <nav
