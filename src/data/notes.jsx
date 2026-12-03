@@ -1,10 +1,10 @@
-// Notes (reflections). Order here is the order shown in the list.
-export const NOTES = [
+// Notes (reflections). The list is sorted by date, newest first.
+const entries = [
   {
     id: "p1",
     date: "2025-05-14",
     tags: ["webdev", "frontend", "backend"],
-    title: "Understanding What Happens Behind the F12",
+    title: "Understanding What Happens Behind F12",
     body: (
       <>
         <p>
@@ -31,7 +31,7 @@ export const NOTES = [
           database, or networking layer.
         </p>
         <p>
-          I spent a considerable amount of time studying this course. As I
+          I spent a considerable amount of time studying for this course. As I
           gained more practical experience through hands-on exercises, I
           gradually became more comfortable with the concepts. Whenever I
           learned something new in networking or web development, I would open
@@ -57,7 +57,7 @@ export const NOTES = [
     body: (
       <>
         <p>
-          When I started working on my first personal project BookChive, I was
+          When I started working on my first personal project, BookChive, I was
           satisfied just being able to access the website from my mobile phone.
           A server felt like something that simply needed to be plugged into an
           outlet, so I did not initially consider whether it was suitable for
@@ -65,7 +65,7 @@ export const NOTES = [
         </p>
         <p>
           I tried Railway for deployment, but it failed because it reinitialised
-          files on every deployment. I would have needed to implement permanent
+          files on every deployment. I would have needed to implement persistent
           storage, which did not fit with the existing raw-file and program
           structure. Therefore, I cancelled my original plan and chose to use
           Cloudflare instead. However, the server could not function
@@ -194,20 +194,20 @@ export const NOTES = [
     id: "p3",
     date: "2026-10-21",
     tags: ["softwareengineering", "performance"],
-    title: "The Importance of Triple Constraints",
+    title: "The Importance of the Triple Constraints",
     body: (
       <>
         <p>
           During the Software Management course in my last trimester, I did not
-          fully appreciate the importance of project management concepts. Triple
-          Constraints seemed obvious and somewhat cliché. Although the idea made
+          fully appreciate the importance of project management concepts. The
+          Triple Constraints seemed obvious and somewhat clichéd. Although the idea made
           sense, it felt disconnected from actual software development.
         </p>
         <p>
           However, my perspective changed while developing my personal project,
           BookChive (Book + Archive). BookChive began as a simple way to save
           news articles to local storage. There was no budget or organised
-          project schedule, but the project scope was highly uncertain.
+          project schedule, and the project scope was highly uncertain.
           Questions such as whether to support images in addition to text, and
           how to organise series and classification systems, continuously
           introduced new requirements. As the scope expanded, the time and
@@ -247,8 +247,8 @@ export const NOTES = [
           and balancing time and effort, will remain valuable in future
           projects. Looking back, the project did not struggle because of a lack
           of budget. It struggled because its scope grew faster than its design.
-          Through this experience, I came to understand why Triple Constraints
-          are such an important concept in software project management.
+          Through this experience, I came to understand why the Triple
+          Constraints are such an important concept in software project management.
         </p>
       </>
     ),
@@ -261,7 +261,7 @@ export const NOTES = [
     body: (
       <>
         <p>
-          I originally added an automatic series merging system to help users
+          I originally added an automatic series-merging system to help users
           manage their libraries more easily.
         </p>
         <p>
@@ -372,7 +372,68 @@ export const NOTES = [
       </>
     ),
   },
+  {
+    id: "p6",
+    date: "2026-12-03",
+    tags: ["ai", "learningjourney", "futureictcareers"],
+    title: "Left Behind or Losing Skills?",
+    body: (
+      <>
+        <p>
+          Kim Jaeseo, a developer in Korea, once said that if you do not use AI,
+          you fall behind, and if you do use AI, you regress.
+        </p>
+        <p>
+          I thought of that sentence back in my networking class. I could not
+          yet understand the seven layers properly, and checking packets felt
+          far too difficult. Many unfamiliar types of packets poured in every
+          second, and I tried to use AI to work through them.
+        </p>
+        <p>
+          I use AI actively in another project, BookChive. Almost every language
+          and technology in it, such as Flask, cloud services, and TypeScript,
+          was something I first encountered through AI, and I still do not
+          understand much of the logic behind them.
+        </p>
+        <p>
+          Even so, the productivity was high enough that, as a student, I was
+          able to complete a reasonably good reader app. However, while working
+          on BookChive, I felt frustrated that my understanding had a limit even
+          though my productivity did not. I wanted to try a project that
+          minimised the use of AI.
+        </p>
+        <p>
+          For Cheap Chopsticks, I had to find sales information from Coles, and
+          that turned out to be difficult. I used AI to solve part of it, but
+          uploading next week’s catalogue failed. I could not understand the
+          logic either. It felt like a rough fix, and because I did not
+          understand it, it left me uncomfortable.
+        </p>
+        <p>
+          Since this was a personal project, I decided to use what I had built
+          myself instead of what AI had built. For me, minimising AI meant using
+          it as a tutor. After checking an answer on my own, I would ask whether
+          it was right and only take hints.
+        </p>
+        <p>
+          I found another site that returns sales information for Coles and
+          Woolworths and used that instead. At least I understood it, and I
+          confirmed it by inspecting that site’s packets. It was the best I
+          could do.
+        </p>
+        <p className="emphasis">
+          The AI code was productive, but I never felt that I was growing.
+        </p>
+        <p>
+          What I wanted from a personal project was growth. Looking back, this
+          was my attempt to keep that balance.
+        </p>
+      </>
+    ),
+  },
 ];
+
+export const NOTES = [...entries].sort((a, b) => b.date.localeCompare(a.date));
 
 export const TAGS = [...new Set(NOTES.flatMap((n) => n.tags))];
 
