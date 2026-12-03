@@ -13,6 +13,6 @@ import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App theme="light" />
+    <App theme="auto" />
   </StrictMode>,
 );
