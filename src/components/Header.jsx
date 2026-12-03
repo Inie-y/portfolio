@@ -6,7 +6,7 @@ export default function Header({ view, onNavigate }) {
   return (
     <header data-top="" className="site-header">
       <button
-        className="navbtn navbtn--brand"
+        className={"navbtn navbtn--brand" + (view === "home" ? " navbtn--hidden" : "")}
         onClick={() => onNavigate("home")}
       >
         Sangin Yoon

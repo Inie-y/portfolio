@@ -35,6 +35,11 @@
   font-weight: 500;
 }
 
+/* keeps its space, so the nav does not move between pages */
+.navbtn.navbtn--hidden {
+  visibility: hidden;
+}
+
 .navbtn:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 4px;
