@@ -9,6 +9,7 @@ import Resume from "./pages/Resume.jsx";
 import Projects from "./pages/Projects.jsx";
 import { NotesList, NotePost } from "./pages/Notes.jsx";
 import Contact from "./pages/Contact.jsx";
+import { hashFor, navFromHash } from "./routes.js";
 
 const prefersReducedMotion = () => {
   try {
@@ -32,7 +33,7 @@ function useSystemDark() {
 
 export default function App({ theme = "auto" }) {
   // view: 'home' | 'identity' | 'resume' | 'artefacts' | 'reflections' | 'contact'
-  const [nav, setNav] = useState({ view: "home", post: null });
+  const [nav, setNav] = useState(() => navFromHash(window.location.hash));
   const [leaving, setLeaving] = useState(false);
   const [flew, setFlew] = useState(false); // false until the first page change: lets the page heading fade in once
   const [tag, setTag] = useState("all");
@@ -40,6 +41,18 @@ export default function App({ theme = "auto" }) {
   const sysDark = useSystemDark();
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // browser back/forward and hand-edited addresses
+  useEffect(() => {
+    const onPop = () => {
+      clearTimeout(timer.current);
+      setNav(navFromHash(window.location.hash));
+      setFlew(true);
+      setLeaving(false);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const scrollTop = () => {
     try {
@@ -54,6 +67,8 @@ export default function App({ theme = "auto" }) {
     (view, post = null) => {
       if (leaving || (view === nav.view && post === nav.post)) return;
       const swap = () => {
+        const { pathname, search } = window.location;
+        window.history.pushState(null, "", pathname + search + hashFor(view, post));
         setNav({ view, post });
         setFlew(true);
         setLeaving(false);
