@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./css/base.css";
+import "./css/header.css";
+import "./css/footer.css";
 import "./css/home.css";
 import "./css/about.css";
 import "./css/resume.css";

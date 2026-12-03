@@ -1,0 +1,72 @@
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+}
+
+.navbtn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.navbtn:hover,
+.navbtn--current {
+  color: var(--fg);
+}
+
+.navbtn--current {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+.navbtn--brand {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.navbtn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+header[data-top] .navbtn {
+  background: var(--bg);
+  padding: 0 10px;
+}
+
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  width: 100%;
+  align-items: center;
+}
+
+header[data-top] .topnav .navbtn {
+  padding: 0 2px;
+  font-size: 13px;
+}
+
+@media (min-width: 721px) {
+  .topnav {
+    gap: 4px 20px;
+    width: auto;
+  }
+
+  header[data-top] .topnav .navbtn {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+}

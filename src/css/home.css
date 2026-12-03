@@ -42,7 +42,6 @@
   text-decoration-color: currentColor;
 }
 
-
 .item-list .item-list__item--dimmed,
 .item-list__item {
   filter: none;
@@ -87,47 +86,9 @@
     0 2px 0 var(--bg);
 }
 
-header[data-top] .navbtn {
-  background: var(--bg);
-  padding: 0 10px;
-}
-
 .contact-section {
   position: relative;
   z-index: 1;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-}
-
-.footer-links a {
-  display: inline-flex;
-  min-height: 44px;
-  text-decoration: none;
-  font-size: 13px;
-  text-shadow:
-    -1px -1px 0 var(--bg),
-    1px -1px 0 var(--bg),
-    -1px 1px 0 var(--bg),
-    1px 1px 0 var(--bg),
-    -2px 0 0 var(--bg),
-    2px 0 0 var(--bg),
-    0 -2px 0 var(--bg),
-    0 2px 0 var(--bg);
-}
-
-.footer-links a:hover,
-.footer-links a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.footer-links a:focus-visible {
-  outline: 2px solid var(--fg);
-  outline-offset: 2px;
 }
 
 @keyframes heading-fade-in {

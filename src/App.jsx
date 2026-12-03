@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SECTIONS, THEMES } from "./constants.js";
+import { THEMES } from "./constants.js";
 import { NOTES } from "./data/notes.jsx";
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Resume from "./pages/Resume.jsx";
@@ -27,8 +29,6 @@ function useSystemDark() {
   }, []);
   return dark;
 }
-
-const email = "inie.yoon86@gmail.com";
 
 export default function App({ theme = "auto" }) {
   // view: 'home' | 'identity' | 'resume' | 'artefacts' | 'reflections' | 'contact'
@@ -77,7 +77,6 @@ export default function App({ theme = "auto" }) {
   const noteIdx = NOTES.findIndex((n) => n.id === post);
   const step = (d) =>
     go("reflections", NOTES[(noteIdx + d + NOTES.length) % NOTES.length].id);
-  const cur = (id) => (view === id ? " navbtn--current" : "");
 
   const rootStyle = {
     "--bg": t.bg,
@@ -121,31 +120,7 @@ export default function App({ theme = "auto" }) {
       )}
 
       <div className="page-container">
-        <header data-top="" className="site-header">
-          <button
-            className="navbtn navbtn--brand"
-            onClick={() => go("home")}
-          >
-            Sangin Yoon
-          </button>
-          <nav aria-label="Sections" className="topnav">
-            <button
-              className={"navbtn" + cur("home")}
-              onClick={() => go("home")}
-            >
-              Home
-            </button>
-            {SECTIONS.map(({ id, label }) => (
-              <button
-                key={id}
-                className={"navbtn" + cur(id)}
-                onClick={() => go(id)}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
-        </header>
+        <Header view={view} onNavigate={go} />
 
         <main className={"page-transition " + (leaving ? "page-transition--leaving" : "")}>
           {view === "home" && <Home onOpen={go} />}
@@ -171,28 +146,7 @@ export default function App({ theme = "auto" }) {
           {view === "contact" && <Contact h1Cls={h1Cls} />}
         </main>
 
-        {view !== "contact" && (
-          <footer className="meta site-footer">
-            <span>© 2026 Sangin Yoon</span>
-            <nav className="footer-links" aria-label="Contact links">
-              <a href={"mailto:" + email}>{email}</a>
-              <a
-                href="https://github.com/Inie-y"
-                target="_blank"
-                rel="noopener"
-              >
-                GitHub ↗
-              </a>
-              <a
-                href="https://www.linkedin.com/in/yoon-sangin-824aa7451"
-                target="_blank"
-                rel="noopener"
-              >
-                LinkedIn ↗
-              </a>
-            </nav>
-          </footer>
-        )}
+        {view !== "contact" && <Footer />}
       </div>
     </div>
   );
