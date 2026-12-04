@@ -1,6 +1,6 @@
 .site-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px 24px;
   flex-wrap: wrap;
@@ -28,16 +28,6 @@
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-thickness: 1px;
-}
-
-.navbtn--brand {
-  color: var(--fg);
-  font-weight: 500;
-}
-
-/* keeps its space, so the nav does not move between pages */
-.navbtn.navbtn--hidden {
-  visibility: hidden;
 }
 
 .navbtn:focus-visible {

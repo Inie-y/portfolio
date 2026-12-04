@@ -142,6 +142,8 @@ p {
     4.2px -1.7px 0 var(--bg);
   position: relative;
   min-height: 100vh;
+  /* follows the phone's toolbars, so bottom backgrounds are not hidden behind them */
+  min-height: 100dvh;
   overflow: hidden;
   background: var(--bg);
   color: var(--fg);
