@@ -53,12 +53,15 @@
   filter: none;
 }
 
+/* fixed to the screen on every viewport; the large-viewport height keeps the drawing
+   from rescaling when a phone's toolbars slide in and out */
 .hero-section__background {
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
-  top: 0;
   bottom: 0;
+  height: 100vh;
+  height: 100lvh;
   margin: 0;
   z-index: 0;
   overflow: hidden;
@@ -70,7 +73,8 @@
   background: var(--fg);
   -webkit-mask: url(/images/home/bg_namsan_base.png) 68% 100% / cover no-repeat;
   mask: url(/images/home/bg_namsan_base.png) 68% 100% / cover no-repeat;
-  opacity: 1;
+  /* quieter than the text that sits on top of it */
+  opacity: 0.5;
 }
 
 .meta.fade-effect,
@@ -143,15 +147,18 @@ main h1 {
 }
 
 .hero-section {
+  position: relative;
   display: flex;
   flex: 1;
-  align-items: flex-end;
+  align-items: flex-start;
   padding: 32px 0;
 }
 
-.hero-section__graphic {
-  -webkit-mask-position: 76% 100%;
-  mask-position: 76% 100%;
+/* the place name sits just above the footer line, clear of the footer row;
+   the -8px lines its text up with the page edge */
+.hero-section .scene-caption {
+  right: -8px;
+  bottom: 8px;
 }
 
 .hero-section__content {
@@ -227,33 +234,30 @@ main h1 {
   }
 }
 
-/* narrow screens: the drawing gets its own band under the text, at the bottom of the
-   first screen, so the tower never crosses it; the footer follows below */
-@media (max-width: 720px) {
-  .root {
-    --header-height: 76px;
-    --band-height: 232px;
-    /* never higher than the end of the text, even on short screens */
-    --band-top: max(396px, 100svh - var(--band-height));
-  }
-
-  .hero-section__background {
-    top: var(--band-top);
-    bottom: auto;
-    height: var(--band-height);
-  }
-
+/* portrait screens: keep the tower (68.4% across the drawing) in from the right edge,
+   clear of the text; the inset grows with the height so the deck is never cut off */
+@media (max-aspect-ratio: 1/1) {
   .hero-section__graphic {
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-position: 50% 100%;
-    mask-position: 50% 100%;
+    -webkit-mask-position: calc(100vw - max(64px, 7vh + 12px) - 107vh) 100%;
+    mask-position: calc(100vw - max(64px, 7vh + 12px) - 107vh) 100%;
+    -webkit-mask-position: calc(100vw - max(64px, 7lvh + 12px) - 107lvh) 100%;
+    mask-position: calc(100vw - max(64px, 7lvh + 12px) - 107lvh) 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .tagline {
+    max-width: 270px;
   }
 
-  .hero-section {
-    flex: none;
-    align-items: flex-start;
-    min-height: calc(var(--band-top) + var(--band-height) - var(--header-height));
-    padding: 32px 0 var(--band-height);
+  /* lifts the footer row off the densest part of the mountain */
+  .hero-section__background ~ .page-container {
+    padding-bottom: 56px;
+  }
+
+  /* the tower is on the right here */
+  .hero-section .scene-caption {
+    left: -8px;
+    right: auto;
   }
 }

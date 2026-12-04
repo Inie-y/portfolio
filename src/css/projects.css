@@ -1,5 +1,5 @@
 .projects-page {
-  padding-top: 72px;
+  padding-top: var(--page-top);
   display: flex;
   flex-direction: column;
   gap: 40px;

@@ -1,5 +1,5 @@
 .notes-page {
-  padding-top: 72px;
+  padding-top: var(--page-top);
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -22,7 +22,7 @@
 }
 
 .note-post {
-  padding-top: 56px;
+  padding-top: var(--page-top);
   display: flex;
   flex-direction: column;
   gap: 36px;

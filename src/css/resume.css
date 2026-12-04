@@ -1,5 +1,5 @@
 .resume-page {
-  padding-top: 72px;
+  padding-top: var(--page-top);
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -108,11 +108,11 @@
   .resume-header {
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
+    /* the title starts at the same height as on the other pages */
+    align-items: flex-start;
   }
 
   .resource-download {
-    align-self: center;
     margin-top: 0;
   }
 }

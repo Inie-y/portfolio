@@ -17,6 +17,7 @@
 
 .footer-links a {
   display: inline-flex;
+  align-items: center;
   min-height: 44px;
   text-decoration: none;
   font-size: 13px;
@@ -32,6 +33,10 @@
 .footer-links a:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
+}
+
+.footer-links__narrow {
+  display: none;
 }
 
 .site-footer__profile {
@@ -53,4 +58,39 @@
   font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
+}
+
+/* phones: shorter labels keep the copyright and links on one line */
+@media (max-width: 720px) {
+  /* if the links do wrap to their own line, they stay close under the copyright */
+  .site-footer {
+    gap: 0 8px;
+  }
+
+  .site-footer__profile {
+    margin-bottom: 8px;
+  }
+
+  .footer-links a {
+    min-height: 32px;
+  }
+
+  .footer-links {
+    gap: 4px 10px;
+  }
+
+  /* slightly smaller, so one line holds even at 320px */
+  .site-footer > span,
+  .footer-links a {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .footer-links__wide {
+    display: none;
+  }
+
+  .footer-links__narrow {
+    display: inline;
+  }
 }

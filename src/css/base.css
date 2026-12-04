@@ -153,6 +153,17 @@ p {
     color 0.4s;
 }
 
+/* space between the header nav and each page's title */
+.root {
+  --page-top: 24px;
+}
+
+@media (min-width: 721px) {
+  .root {
+    --page-top: 48px;
+  }
+}
+
 .page-container {
   position: relative;
   z-index: 2;

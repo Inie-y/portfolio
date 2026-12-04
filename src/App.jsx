@@ -112,7 +112,6 @@ export default function App({ theme = "auto" }) {
             role="img"
             aria-label="N Seoul Tower on Namsan, seen from the street, drawn in dots"
           />
-          <figcaption className="scene-caption">Namsan, Seoul</figcaption>
         </figure>
       )}
       {view === "contact" && (
@@ -127,7 +126,8 @@ export default function App({ theme = "auto" }) {
       )}
 
       <div className="page-container">
-        <Header view={view} onNavigate={go} />
+        {/* home has its own section links in the hero */}
+        {view !== "home" && <Header view={view} onNavigate={go} />}
 
         <main className={"page-transition " + (leaving ? "page-transition--leaving" : "")}>
           {view === "home" && <Home onOpen={go} />}

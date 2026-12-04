@@ -28,6 +28,7 @@ export default function Home({ onOpen }) {
           </nav>
           <p className="fade-effect tagline">{TAGLINE}</p>
         </div>
+        <p className="scene-caption">Namsan, Seoul</p>
       </section>
     </div>
   );

@@ -78,7 +78,6 @@ export default function Projects({ h1Cls }) {
   return (
     <div className="projects-page">
       <header className="page-header">
-        <p className="meta">Artefacts</p>
         <h1 className={h1Cls}>Projects</h1>
       </header>
       <div className="item-list project-list rise-animation">

@@ -15,7 +15,6 @@ export default function About({ h1Cls }) {
   return (
     <div className="about-page">
       <header className="page-header">
-        <p className="meta">Professional Identity</p>
         <h1 className={h1Cls}>About</h1>
       </header>
 

@@ -13,7 +13,10 @@ export default function Footer({ showProfile }) {
       )}
       <span>© 2026 Sangin Yoon</span>
       <nav className="footer-links" aria-label="Contact links">
-        <a href={"mailto:" + email}>{email}</a>
+        <a href={"mailto:" + email}>
+          <span className="footer-links__wide">{email}</span>
+          <span className="footer-links__narrow">Email</span>
+        </a>
         <a href="https://github.com/Inie-y" target="_blank" rel="noopener">
           GitHub ↗
         </a>

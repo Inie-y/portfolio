@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   align-items: start;
-  padding-top: 48px;
+  padding-top: var(--page-top);
 }
 
 .contact-section__intro {
@@ -53,7 +53,7 @@
 
 @media (min-width: 821px) {
   .contact-section {
-    padding-top: 72px;
+    padding-top: var(--page-top);
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: clamp(40px, 7vw, 120px);
   }
@@ -65,7 +65,7 @@
   .moon-graphic--dark {
     width: 300px;
     height: 750px;
-    margin-top: -56px;
+    margin-top: -32px;
     -webkit-mask-size: 300px 750px;
     mask-size: 300px 750px;
   }
@@ -73,8 +73,12 @@
 
 /* ===== contact: camels fill the whole page, like Namsan on home ===== */
 .contact-section__background {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  height: 100lvh;
   margin: 0;
   z-index: 0;
   overflow: hidden;
@@ -88,10 +92,22 @@
   -webkit-mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto
     no-repeat;
   mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto no-repeat;
+  opacity: 0.7;
 }
 
-/* narrow screens: fit one screen so the camels sit at its bottom;
-   the moon shrinks into whatever height is left above them */
+/* portrait screens: scale with the height and frame the camels, leaving sky for the moon */
+@media (max-aspect-ratio: 1/1) {
+  .contact-section__graphic {
+    -webkit-mask-size: auto 80%;
+    mask-size: auto 80%;
+    -webkit-mask-position: calc(55vw - 57.6vh) 100%;
+    mask-position: calc(55vw - 57.6vh) 100%;
+    -webkit-mask-position: calc(55vw - 57.6lvh) 100%;
+    mask-position: calc(55vw - 57.6lvh) 100%;
+  }
+}
+
+/* narrow screens: fit one screen; the moon shrinks into whatever height is left */
 @media (max-width: 820px) {
   .contact-section__background ~ .page-container {
     display: flex;
@@ -113,7 +129,7 @@
     flex: 1;
     align-items: stretch;
     gap: 12px;
-    padding-top: 32px;
+    padding-top: var(--page-top);
   }
 
   .contact-section__intro {
@@ -130,7 +146,7 @@
     mask-size: contain;
   }
 
-  /* keeps the caption clear of the camels' band */
+  /* keeps the caption clear of the camels */
   .contact-section__background .scene-caption {
     bottom: 8px;
   }
