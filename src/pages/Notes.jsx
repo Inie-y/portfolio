@@ -7,6 +7,14 @@ export function NotesList({ h1Cls, tag, onTag, onOpen }) {
 
   return (
     <div className="notes-page">
+      {/* inside the page, so the drawing ends at the footer line */}
+      <figure className="notes-section__background">
+        <div
+          className="notes-section__graphic"
+          role="img"
+          aria-label="The 63 Building on Yeouido, seen across the Han River, drawn in dots"
+        />
+      </figure>
       <p className="scene-caption">Yeouido, Seoul</p>
       <header className="page-header">
         <h1 className={h1Cls}>Notes</h1>

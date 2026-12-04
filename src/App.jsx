@@ -114,15 +114,6 @@ export default function App({ theme = "auto" }) {
           />
         </figure>
       )}
-      {view === "reflections" && !post && (
-        <figure className="notes-section__background">
-          <div
-            className="notes-section__graphic"
-            role="img"
-            aria-label="The 63 Building on Yeouido, seen across the Han River, drawn in dots"
-          />
-        </figure>
-      )}
       {view === "contact" && (
         <figure className="contact-section__background">
           <div

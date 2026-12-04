@@ -92,7 +92,8 @@
   -webkit-mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto
     no-repeat;
   mask: url(/images/contact/bg_camels.png) 50% 100% / 100% auto no-repeat;
-  opacity: 0.7;
+  /* full strength: the dots in this file are already light */
+  opacity: 1;
 }
 
 /* portrait screens: scale with the height and frame the camels, leaving sky for the moon */

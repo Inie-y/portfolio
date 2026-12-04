@@ -311,15 +311,17 @@
 }
 
 /* ===== notes list: Yeouido behind the list, not behind a single note ===== */
+/* stands on the footer line and scrolls with the page; the whole drawing spans the
+   width, and only phones narrower than 500px crop its left side to keep it legible */
 .notes-section__background {
-  position: fixed;
-  left: 0;
-  right: 0;
+  --scene-height: max(320px, 63.96vw); /* the drawing is 1440 x 921 */
+  position: absolute;
+  left: calc(50% - 50vw);
+  width: 100vw;
   bottom: 0;
-  height: 100vh;
-  height: 100lvh;
+  height: var(--scene-height);
   margin: 0;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
 }
 
@@ -327,27 +329,14 @@
   position: absolute;
   inset: 0;
   background: var(--fg);
-  -webkit-mask: url(/images/notes/bg_63building.png) 50% 100% / 100% auto
+  -webkit-mask: url(/images/notes/bg_63building.png) 100% 100% / auto 100%
     no-repeat;
-  mask: url(/images/notes/bg_63building.png) 50% 100% / 100% auto no-repeat;
-  /* fainter than the other scenes: the list covers most of this one */
-  opacity: 0.35;
-}
-
-/* tall screens: scale with the height and keep the tower towards the right */
-@media (max-aspect-ratio: 4/5) {
-  .notes-section__graphic {
-    -webkit-mask-size: auto 52%;
-    mask-size: auto 52%;
-    -webkit-mask-position: calc(66vw - 54.1vh) 100%;
-    mask-position: calc(66vw - 54.1vh) 100%;
-    -webkit-mask-position: calc(66vw - 54.1lvh) 100%;
-    mask-position: calc(66vw - 54.1lvh) 100%;
-  }
+  mask: url(/images/notes/bg_63building.png) 100% 100% / auto 100% no-repeat;
+  opacity: 0.7;
 }
 
 /* the footer stays at the bottom even when a tag leaves only a few notes */
-.notes-section__background ~ .page-container {
+.page-container:has(.notes-page) {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -355,21 +344,26 @@
   padding-bottom: 24px;
 }
 
-.notes-section__background ~ .page-container .page-transition {
+.page-container:has(.notes-page) .page-transition {
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.notes-section__background ~ .page-container .site-footer {
+.page-container:has(.notes-page) .site-footer {
   margin-top: 0;
 }
 
 /* open space under the list, so it can scroll clear of the river */
-.notes-section__background ~ .page-container .notes-page {
+.page-container:has(.notes-page) .notes-page {
   position: relative;
   flex: 1;
   padding-bottom: 120px;
+}
+
+/* on very wide screens the tower rises behind the dates */
+.notes-page .index-item__date {
+  text-shadow: var(--text-halo);
 }
 
 .notes-page .scene-caption {
@@ -377,8 +371,15 @@
   bottom: 8px;
 }
 
+/* wider screens: extra room above the footer, so the list ends above the dark buildings */
+@media (min-width: 721px) {
+  .page-container:has(.notes-page) .notes-page {
+    padding-bottom: max(120px, 34vw - 100px);
+  }
+}
+
 @media (max-width: 720px) {
-  .notes-section__background ~ .page-container {
+  .page-container:has(.notes-page) {
     padding-bottom: 56px;
   }
 

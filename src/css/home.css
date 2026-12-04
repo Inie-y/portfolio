@@ -74,7 +74,7 @@
   -webkit-mask: url(/images/home/bg_namsan_base.png) 68% 100% / cover no-repeat;
   mask: url(/images/home/bg_namsan_base.png) 68% 100% / cover no-repeat;
   /* quieter than the text that sits on top of it */
-  opacity: 0.5;
+  opacity: 0.65;
 }
 
 .meta.fade-effect,
@@ -152,6 +152,35 @@ main h1 {
   flex: 1;
   align-items: flex-start;
   padding: 32px 0;
+}
+
+/* boxed footer text, like the place name, where the drawing runs behind it */
+.hero-section__background ~ .page-container .site-footer__name,
+.hero-section__background ~ .page-container .site-footer__bio,
+.hero-section__background ~ .page-container .site-footer > span,
+.hero-section__background ~ .page-container .footer-links a {
+  margin-inline: -5px;
+  padding-inline: 5px;
+  text-shadow: none;
+}
+
+.hero-section__background ~ .page-container .site-footer__name,
+.hero-section__background ~ .page-container .site-footer__bio,
+.hero-section__background ~ .page-container .site-footer > span {
+  background: var(--bg);
+}
+
+.hero-section__background ~ .page-container .site-footer__name {
+  width: fit-content;
+}
+
+/* a slim box, while the link keeps its taller touch area */
+.hero-section__background ~ .page-container .footer-links a {
+  background: linear-gradient(var(--bg), var(--bg)) center / 100% 24px no-repeat;
+}
+
+.hero-section__background ~ .page-container .site-footer__profile {
+  text-shadow: none;
 }
 
 /* the place name sits just above the footer line, clear of the footer row;
