@@ -7,6 +7,7 @@ export function NotesList({ h1Cls, tag, onTag, onOpen }) {
 
   return (
     <div className="notes-page">
+      <p className="scene-caption">Yeouido, Seoul</p>
       <header className="page-header">
         <h1 className={h1Cls}>Notes</h1>
       </header>

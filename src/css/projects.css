@@ -61,10 +61,6 @@
   display: block;
 }
 
-.project-logo--bordered {
-  box-shadow: 0 0 0 1px var(--line);
-}
-
 .carousel {
   align-self: start;
   display: flex;

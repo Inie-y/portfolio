@@ -309,3 +309,82 @@
   max-height: 320px;
   overflow-y: auto;
 }
+
+/* ===== notes list: Yeouido behind the list, not behind a single note ===== */
+.notes-section__background {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  height: 100lvh;
+  margin: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.notes-section__graphic {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  -webkit-mask: url(/images/notes/bg_63building.png) 50% 100% / 100% auto
+    no-repeat;
+  mask: url(/images/notes/bg_63building.png) 50% 100% / 100% auto no-repeat;
+  /* fainter than the other scenes: the list covers most of this one */
+  opacity: 0.35;
+}
+
+/* tall screens: scale with the height and keep the tower towards the right */
+@media (max-aspect-ratio: 4/5) {
+  .notes-section__graphic {
+    -webkit-mask-size: auto 52%;
+    mask-size: auto 52%;
+    -webkit-mask-position: calc(66vw - 54.1vh) 100%;
+    mask-position: calc(66vw - 54.1vh) 100%;
+    -webkit-mask-position: calc(66vw - 54.1lvh) 100%;
+    mask-position: calc(66vw - 54.1lvh) 100%;
+  }
+}
+
+/* the footer stays at the bottom even when a tag leaves only a few notes */
+.notes-section__background ~ .page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 24px;
+}
+
+.notes-section__background ~ .page-container .page-transition {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.notes-section__background ~ .page-container .site-footer {
+  margin-top: 0;
+}
+
+/* open space under the list, so it can scroll clear of the river */
+.notes-section__background ~ .page-container .notes-page {
+  position: relative;
+  flex: 1;
+  padding-bottom: 120px;
+}
+
+.notes-page .scene-caption {
+  right: -8px;
+  bottom: 8px;
+}
+
+@media (max-width: 720px) {
+  .notes-section__background ~ .page-container {
+    padding-bottom: 56px;
+  }
+
+  /* the tower is on the right here */
+  .notes-page .scene-caption {
+    left: -8px;
+    right: auto;
+  }
+}

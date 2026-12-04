@@ -9,7 +9,7 @@ function BookChiveLogo() {
       height="44"
       role="img"
       aria-label="BookChive logo"
-      className="project-logo project-logo--bordered"
+      className="project-logo"
     >
       <rect width="136" height="136" rx="30" fill="#FFFFFF" />
       <rect x="36" y="34" width="64" height="66" fill="#D7E3FB" />

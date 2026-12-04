@@ -9,6 +9,11 @@
   flex-wrap: wrap;
 }
 
+/* readable where a background drawing runs under the footer */
+.site-footer > span {
+  text-shadow: var(--text-halo);
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
